@@ -1,0 +1,2782 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Boîte à séparateurs · Glissières &amp; Tiroirs</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+  <style>
+    :root {
+      --bg: #f1f4f6;
+      --surface: #ffffff;
+      --surface-2: #e8edf1;
+      --ink: #13202b;
+      --muted: #566574;
+      --line: #d2d9e0;
+      --grid: #e3e8ed;
+      --accent: #0a6c6c;
+      --accent-ink: #ffffff;
+      --cut: #d92d20;
+      --cut-fill: rgba(217, 45, 32, 0.07);
+      --engrave: #1d4ed8;
+      --wood-top: #ecd5ac;
+      --wood-front: #d8ba87;
+      --wood-side: #c19f6a;
+      --wood-line: #6b4e27;
+      --ok: #067647;
+      --ok-bg: #dcf5e7;
+      --bad: #b42318;
+      --bad-bg: #fde4e1;
+      --warn-bg: #fff2d6;
+      --warn-ink: #6b4a00;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f151b;
+        --surface: #17202a;
+        --surface-2: #1f2a36;
+        --ink: #e7edf2;
+        --muted: #93a3b2;
+        --line: #2c3a48;
+        --grid: #1f2b37;
+        --accent: #4cc2c2;
+        --accent-ink: #06201f;
+        --cut: #ff6a5c;
+        --cut-fill: rgba(255, 106, 92, 0.11);
+        --engrave: #60a5fa;
+        --wood-top: #b99965;
+        --wood-front: #9b7e4e;
+        --wood-side: #7f6641;
+        --wood-line: #3a2c18;
+        --ok: #5fd39a;
+        --ok-bg: #12301f;
+        --bad: #ff8a80;
+        --bad-bg: #3a1a17;
+        --warn-bg: #36290c;
+        --warn-ink: #f2cf84;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f151b;
+      --surface: #17202a;
+      --surface-2: #1f2a36;
+      --ink: #e7edf2;
+      --muted: #93a3b2;
+      --line: #2c3a48;
+      --grid: #1f2b37;
+      --accent: #4cc2c2;
+      --accent-ink: #06201f;
+      --cut: #ff6a5c;
+      --cut-fill: rgba(255, 106, 92, 0.11);
+      --engrave: #60a5fa;
+      --wood-top: #b99965;
+      --wood-front: #9b7e4e;
+      --wood-side: #7f6641;
+      --wood-line: #3a2c18;
+      --ok: #5fd39a;
+      --ok-bg: #12301f;
+      --bad: #ff8a80;
+      --bad-bg: #3a1a17;
+      --warn-bg: #36290c;
+      --warn-ink: #f2cf84;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.12;
+      margin: 2px 0 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 66ch;
+      font-size: 14px;
+    }
+
+    .head-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-width: 0;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tablist {
+      display: flex;
+      gap: 4px;
+    }
+
+    [role="tab"] {
+      font: inherit;
+      font-weight: 500;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    [role="tab"]:hover { color: var(--ink); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .stage {
+      position: relative;
+      height: 440px;
+      min-height: 360px;
+      padding: 10px;
+      background-color: var(--surface);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow: hidden;
+    }
+
+    .stage svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .view-bar, .lb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+    }
+
+    .view-bar label, .lb-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .view-bar input[type="range"] {
+      width: 84px;
+      accent-color: var(--accent);
+    }
+
+    .mini-btn {
+      font: inherit;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .mini-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .plates-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .plate-tab {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .plate-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .plate-tab.drop-target {
+      border: 2px dashed var(--accent);
+      background: rgba(10, 108, 108, 0.15);
+    }
+
+    .fullscreen-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 8px;
+    }
+
+    .fullscreen-stage .stage {
+      flex: 1;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    #svgCut .sheet {
+      fill: var(--surface);
+      stroke: var(--muted);
+      stroke-width: 1;
+      stroke-dasharray: 6 4;
+      vector-effect: non-scaling-stroke;
+    }
+
+    #svgCut .cut {
+      fill: var(--cut-fill);
+      stroke: var(--cut);
+      stroke-width: 1.35;
+      vector-effect: non-scaling-stroke;
+      stroke-linejoin: miter;
+      cursor: grab;
+    }
+
+    #svgCut .cut:active { cursor: grabbing; }
+
+    #svgCut .cut.selected {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      fill: rgba(10, 108, 108, 0.14);
+    }
+
+    #svgCut .cut.collision {
+      stroke: var(--bad);
+      stroke-width: 2.2;
+      fill: rgba(180, 35, 24, 0.18);
+    }
+
+    .layer-panel { margin: 10px 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+    .layer-panel summary { cursor: pointer; font-weight: 700; }
+    .layer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .layer-card { border: 1px solid var(--line); border-radius: 7px; padding: 9px; background: var(--surface); min-width: 0; }
+    .layer-title { display:flex; align-items:center; gap:7px; font-weight:700; margin-bottom:7px; }
+    .layer-dot { width:11px; height:11px; border-radius:50%; display:inline-block; }
+    .layer-fields { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .layer-fields label { display:block; font-size:11px; color:var(--muted); }
+    .layer-fields input { width:100%; min-width:0; height:30px; padding:4px 6px; border:1px solid var(--line); border-radius:5px; background:var(--surface); color:var(--ink); }
+    .layer-note { color:var(--muted); font-size:11px; margin:8px 0 0; }
+    @media (max-width:600px) { .layer-grid { grid-template-columns:1fr; } }
+
+    #svgCut .engrave {
+      fill: none;
+      stroke: var(--engrave);
+      stroke-width: 0.9;
+      stroke-dasharray: 3 2;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+    }
+
+    #svgCut .lbl {
+      font-family: var(--font-body);
+      font-size: 4px;
+      font-weight: 600;
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    #svgCut .lbl2 {
+      font-family: var(--font-mono);
+      font-size: 3px;
+      fill: var(--muted);
+      pointer-events: none;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding: 8px 14px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+
+    .legend .l-cut::before { background: var(--cut); }
+    .legend .l-engrave::before { background: var(--engrave); }
+    .legend .l-sheet::before { border: 1px dashed var(--muted); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+    }
+
+    .stat {
+      background: var(--surface);
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .stat dt {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 2px;
+    }
+
+    .stat dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .stat small {
+      display: block;
+      font-family: var(--font-body);
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .badge.ok { color: var(--ok); background: var(--ok-bg); }
+    .badge.bad { color: var(--bad); background: var(--bad-bg); }
+
+    .controls {
+      padding: 4px 16px 16px;
+    }
+
+    .controls h2 {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .controls-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 8px;
+    }
+
+    .linkbtn {
+      font: inherit;
+      font-size: 12px;
+      color: var(--accent);
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    fieldset {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 0;
+      padding: 12px 0 4px;
+      min-width: 0;
+    }
+
+    legend {
+      padding: 0;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+      float: left;
+      width: 100%;
+    }
+
+    legend + * { clear: both; }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .num { position: relative; }
+
+    .num input, .field select {
+      width: 100%;
+      height: 36px;
+      padding: 0 30px 0 9px;
+      font: inherit;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field select {
+      padding: 0 8px;
+      font-family: var(--font-body);
+    }
+
+    .num input.plain { padding-right: 9px; }
+
+    .num .u {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+      align-items: center;
+    }
+
+    .chips span { font-size: 12px; color: var(--muted); }
+
+    .chip {
+      font: inherit;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 10px;
+      cursor: pointer;
+    }
+
+    .chip:hover { border-color: var(--accent); }
+
+    .check {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 13px;
+      margin: 4px 0 8px;
+      cursor: pointer;
+    }
+
+    .check input {
+      margin-top: 2px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    .hint {
+      margin: -2px 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .note {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .note.err { background: var(--bad-bg); color: var(--bad); }
+
+    ul.note.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      list-style: none;
+      padding-left: 12px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .exports {
+      display: grid;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 500;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0 14px;
+    }
+
+    .btn:hover:not(:disabled) { border-color: var(--accent); }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .status {
+      min-height: 18px;
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    #copyBox textarea {
+      width: 100%;
+      height: 86px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .parts {
+      margin-top: 20px;
+      padding: 16px;
+    }
+
+    .parts h2 {
+      font-family: var(--font-head);
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+
+    .tablewrap { overflow-x: auto; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 420px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 400;
+    }
+
+    thead th {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    tbody th { font-weight: 500; }
+
+    td.n, thead th.n {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    tr.tot th, tr.tot td {
+      border-bottom: 0;
+      font-weight: 600;
+    }
+
+    .foot {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">Découpe laser · Tenons, glissières &amp; tiroirs</div>
+        <h1>Atelier Boîtes &amp; Tiroirs</h1>
+        <p class="lead">Boîtes à séparateurs, blocs à tiroirs avec séparateurs et boîtes à glissières : aperçu 3D, empilage de caissons, plan de découpe multi-planches et placement interactif.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="mini-btn" id="bTheme">Thème auto</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card" aria-label="Aperçu et plan de découpe">
+        <div class="tabs">
+          <div class="tablist" role="tablist">
+            <button type="button" role="tab" id="tab3d" aria-selected="true" aria-controls="pane3d">Aperçu 3D</button>
+            <button type="button" role="tab" id="tabCut" aria-selected="false" aria-controls="paneCut">Plan de découpe</button>
+          </div>
+          <div id="cutTopRight" hidden>
+            <button type="button" class="mini-btn" id="bFullscreen">Grand écran</button>
+          </div>
+        </div>
+
+        <div id="pane3d" role="tabpanel" aria-labelledby="tab3d">
+          <div class="view-bar">
+            <button type="button" class="mini-btn" data-cam="iso">3/4 Avant</button>
+            <button type="button" class="mini-btn" data-cam="left">3/4 Gauche</button>
+            <button type="button" class="mini-btn" data-cam="top">Dessus</button>
+            <button type="button" class="mini-btn" data-cam="front">Face</button>
+            <label>Ouverture <input id="iOpen" type="range" min="0" max="100" value="45"></label>
+            <label>Éclaté <input id="iExplode" type="range" min="0" max="100" value="0"></label>
+            <label><input id="iXray" type="checkbox"> Transparence</label>
+          </div>
+          <div class="stage">
+            <svg id="svg3d" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Aperçu 3D"></svg>
+          </div>
+          <p class="legend"><span>Glissez pour orienter · Molette pour zoomer · Les tiroirs/plateaux/couvercles coulissent selon l'ouverture</span></p>
+        </div>
+
+        <div id="paneCut" role="tabpanel" aria-labelledby="tabCut" hidden>
+          <div id="cutWorkspace">
+            <div class="plates-bar" id="platesBar"></div>
+            <div class="lb-bar">
+              <button type="button" class="mini-btn" id="lbAutoPack">Imbrication Balanced</button>
+              <button type="button" class="mini-btn" id="lbRotate">Pivoter +90°</button>
+              <button type="button" class="mini-btn" id="lbDuplicate">Dupliquer</button>
+              <button type="button" class="mini-btn" id="lbDelete">Supprimer</button>
+              <button type="button" class="mini-btn" id="lbAlignLeft">Aligner gauche</button>
+              <button type="button" class="mini-btn" id="lbAlignTop">Aligner haut</button>
+              <button type="button" class="mini-btn" id="lbCenter">Centrer</button>
+              <span style="font-size:12px;color:var(--muted);font-weight:600">Rotation 90° · Jeu mini 5 mm · Balanced</span>
+              <label>Grille <input id="iSnap" type="number" min="0" max="50" step="1" value="5" style="width:52px;height:24px;font-family:var(--font-mono);font-size:12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);padding:0 4px;"> mm</label>
+              <label><input id="iEngrave" type="checkbox" checked> Gravure repères</label>
+            </div>
+            <details class="layer-panel" open>
+              <summary>Calques laser · réglages à reporter dans LightBurn</summary>
+              <div class="layer-grid">
+                <div class="layer-card">
+                  <div class="layer-title"><span class="layer-dot" style="background:#ff0000"></span>Calque 1 · DÉCOUPE</div>
+                  <div class="layer-fields">
+                    <label>Vitesse (mm/min)<input id="iCutSpeed" type="number" min="1" max="100000" step="1" placeholder="À définir"></label>
+                    <label>Puissance (%)<input id="iCutPower" type="number" min="0" max="100" step="1" placeholder="À définir"></label>
+                  </div>
+                </div>
+                <div class="layer-card">
+                  <div class="layer-title"><span class="layer-dot" style="background:#0000ff"></span>Calque 2 · GRAVURE</div>
+                  <div class="layer-fields">
+                    <label>Vitesse (mm/min)<input id="iEngraveSpeed" type="number" min="1" max="100000" step="1" placeholder="À définir"></label>
+                    <label>Puissance (%)<input id="iEngravePower" type="number" min="0" max="100" step="1" placeholder="À définir"></label>
+                  </div>
+                </div>
+              </div>
+              <p class="layer-note">Le SVG/DXF sépare les opérations par couleur et par calque. LightBurn ne récupère pas automatiquement les vitesses/puissances depuis ces exports : utilise la fiche laser pour reporter les valeurs dans les paramètres de calque LightBurn.</p>
+              <button type="button" class="mini-btn" id="bLaserSheet">Exporter la fiche de réglages laser (.txt)</button>
+            </details>
+            <div class="stage">
+              <svg id="svgCut" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plan de découpe"></svg>
+            </div>
+            <p class="hint" style="padding:0 12px;margin:8px 0 0">Version 1 : placement libre par rectangles englobants. Le jeu de 5 mm est garanti de façon conservatrice ; les contours irréguliers ne sont pas encore exploités pour imbriquer les pièces dans leurs creux.</p>
+            <p class="legend">
+              <span class="l-cut">Découpe</span>
+              <span class="l-engrave">Gravure / Repères</span>
+              <span class="l-sheet">Planche</span>
+            </p>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div class="stat">
+            <dt>Compartiments / Niveaux</dt>
+            <dd id="sCells">—</dd>
+            <small id="sCellsSub"></small>
+          </div>
+          <div class="stat">
+            <dt id="sCellTitle">Un compartiment</dt>
+            <dd id="sCell">—</dd>
+            <small id="sCellSub">mm</small>
+          </div>
+          <div class="stat">
+            <dt>Ensemble extérieur</dt>
+            <dd id="sOuter">—</dd>
+            <small id="sOuterSub">L × P × H en mm</small>
+          </div>
+          <div class="stat">
+            <dt>Planche active</dt>
+            <dd id="sSheet">—</dd>
+            <span id="sFit" class="badge ok">—</span>
+          </div>
+        </dl>
+      </section>
+
+      <form class="card controls" id="controlsForm" onsubmit="return false" aria-label="Réglages">
+        <div class="controls-head">
+          <h2>Réglages</h2>
+          <button type="button" class="linkbtn" id="bReset">Réinitialiser</button>
+        </div>
+
+        <div class="mode-grid" role="group" aria-label="Type de projet">
+          <button type="button" class="mode-btn active" data-mode="dividers">Séparateurs</button>
+          <button type="button" class="mode-btn" data-mode="drawers">Bloc tiroirs</button>
+          <button type="button" class="mode-btn" data-mode="slides">Glissières</button>
+        </div>
+
+        <p id="msg" class="note err" role="alert" hidden></p>
+        <ul id="warn" class="note warn" role="status" hidden></ul>
+
+        <fieldset>
+          <legend>Dimensions intérieures de base</legend>
+          <div class="fields">
+            <div class="field"><label for="iW">Largeur</label><div class="num"><input id="iW" type="number" step="1" min="20" value="180"><span class="u">mm</span></div></div>
+            <div class="field"><label for="iD">Profondeur</label><div class="num"><input id="iD" type="number" step="1" min="20" value="140"><span class="u">mm</span></div></div>
+            <div class="field"><label for="iH">Hauteur</label><div class="num"><input id="iH" type="number" step="1" min="20" value="150"><span class="u">mm</span></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset id="fsDividers">
+          <legend>Grille de séparateurs &amp; couvercle</legend>
+          <div class="fields">
+            <div class="field"><label for="iCols">Colonnes</label><div class="num"><input class="plain" id="iCols" type="number" step="1" min="1" max="20" value="3"></div></div>
+            <div class="field"><label for="iRows">Rangées</label><div class="num"><input class="plain" id="iRows" type="number" step="1" min="1" max="20" value="2"></div></div>
+            <div class="field"><label for="iHd">Haut. séparateurs</label><div class="num"><input id="iHd" type="number" step="1" min="5" placeholder="= H"><span class="u">mm</span></div></div>
+          </div>
+          <label class="check"><input type="checkbox" id="iAnchor" checked><span>Ancrer les séparateurs dans les parois (tenons &amp; fentes)</span></label>
+          <label class="check"><input type="checkbox" id="iSlidingLid"><span>Couvercle coulissant avec rainures &amp; encoche doigt</span></label>
+        </fieldset>
+
+        <fieldset id="fsDrawers" hidden>
+          <legend>Bloc à tiroirs &amp; glissières</legend>
+          <div class="fields">
+            <div class="field"><label for="iDCols">Colonnes tiroirs</label><div class="num"><input class="plain" id="iDCols" type="number" step="1" min="1" max="6" value="1"></div></div>
+            <div class="field"><label for="iDRows">Étages tiroirs</label><div class="num"><input class="plain" id="iDRows" type="number" step="1" min="1" max="10" value="3"></div></div>
+            <div class="field"><label for="iClearance">Jeu coulissement</label><div class="num"><input id="iClearance" type="number" step="0.1" min="0.1" max="4" value="0.6"><span class="u">mm</span></div></div>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="iDrawerHandle">Ouverture des tiroirs</label>
+              <select id="iDrawerHandle">
+                <option value="none">Sans perçage</option>
+                <option value="finger">Trou de préhension Ø25 mm</option>
+                <option value="knob">Trou de fixation bouton / tirette</option>
+              </select>
+            </div>
+            <div class="field" id="drawerHandleDiameterWrap">
+              <label for="iDrawerHandleDiameter">Diamètre perçage fixation</label>
+              <div class="num"><input id="iDrawerHandleDiameter" type="number" min="2" max="12" step="0.1" value="4.5"><span class="u">mm</span></div>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="iSlideStyle">Type de glissières</label>
+              <select id="iSlideStyle">
+                <option value="cleat">Tasseaux sous tiroir</option>
+                <option value="groove">Rainures &amp; languettes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="iFrontStyle">Façade tiroir</label>
+              <select id="iFrontStyle">
+                <option value="inset">Encastrée</option>
+                <option value="overlay">Recouvrante</option>
+              </select>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="iDrawerDividers" checked><span>Ajouter des séparateurs dans chaque tiroir</span></label>
+          <div class="fields" id="drawerDividerFields">
+            <div class="field"><label for="iDDCols">Col. tiroir</label><div class="num"><input class="plain" id="iDDCols" type="number" step="1" min="1" max="8" value="2"></div></div>
+            <div class="field"><label for="iDDRows">Rang. tiroir</label><div class="num"><input class="plain" id="iDDRows" type="number" step="1" min="1" max="8" value="1"></div></div>
+            <div class="field"><label for="iDDH">Haut. sép.</label><div class="num"><input id="iDDH" type="number" step="1" min="4" placeholder="auto"><span class="u">mm</span></div></div>
+          </div>
+          <label class="check" id="drawerAnchorWrap"><input type="checkbox" id="iDrawerAnchor" checked><span>Ancrer les séparateurs dans les parois des tiroirs</span></label>
+        </fieldset>
+
+        <fieldset id="fsSlides" hidden>
+          <legend>Boîte à glissières &amp; plateaux</legend>
+          <div class="fields">
+            <div class="field"><label for="iSlideLevels">Niveaux glissières</label><div class="num"><input class="plain" id="iSlideLevels" type="number" step="1" min="1" max="12" value="4"></div></div>
+            <div class="field">
+              <label for="iSlideMode">Guidage</label>
+              <select id="iSlideMode">
+                <option value="cleat">Rails / tasseaux</option>
+                <option value="slot">Rainures latérales</option>
+              </select>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="iSlideTrays" checked><span>Inclure un plateau coulissant par niveau</span></label>
+        </fieldset>
+
+        <fieldset id="fsStack">
+          <legend>Empilage de caissons</legend>
+          <div class="fields">
+            <div class="field"><label for="iStackTop">Au-dessus</label><div class="num"><input class="plain" id="iStackTop" type="number" step="1" min="0" max="6" value="0"></div></div>
+            <div class="field"><label for="iStackBot">En dessous</label><div class="num"><input class="plain" id="iStackBot" type="number" step="1" min="0" max="6" value="0"></div></div>
+            <div class="field"><label for="iStackSide">Sur le côté</label><div class="num"><input class="plain" id="iStackSide" type="number" step="1" min="0" max="6" value="0"></div></div>
+          </div>
+          <div class="field">
+            <label for="iStackMode">Assemblage empilé</label>
+            <select id="iStackMode">
+              <option value="separate">Caissons séparés empilables</option>
+              <option value="shared">Parois partagées / bloc groupé</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Matériau &amp; assemblage</legend>
+          <div class="chips">
+            <span>Épaisseur :</span>
+            <button type="button" class="chip" data-t="2">2</button>
+            <button type="button" class="chip" data-t="3">3</button>
+            <button type="button" class="chip" data-t="4">4</button>
+            <button type="button" class="chip" data-t="5">5</button>
+            <button type="button" class="chip" data-t="6">6</button>
+          </div>
+          <div class="fields">
+            <div class="field"><label for="iT">Épaisseur</label><div class="num"><input id="iT" type="number" step="0.1" min="0.5" max="25" value="3"><span class="u">mm</span></div></div>
+            <div class="field"><label for="iKerf">Kerf laser</label><div class="num"><input id="iKerf" type="number" step="0.05" min="0" max="2" value="0.1"><span class="u">mm</span></div></div>
+            <div class="field"><label for="iFinger">Tenon visé</label><div class="num"><input id="iFinger" type="number" step="1" min="4" max="60" value="12"><span class="u">mm</span></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dimensions d'une planche</legend>
+          <div class="fields">
+            <div class="field"><label for="iSheetW">Largeur</label><div class="num"><input id="iSheetW" type="number" step="10" min="50" max="3000" value="600"><span class="u">mm</span></div></div>
+            <div class="field"><label for="iSheetH">Hauteur</label><div class="num"><input id="iSheetH" type="number" step="10" min="50" max="3000" value="400"><span class="u">mm</span></div></div>
+          </div>
+        </fieldset>
+
+        <div class="exports">
+          <button type="button" class="btn primary" id="bSvg">Télécharger SVG (planche active)</button>
+          <button type="button" class="btn" id="bDxf">Télécharger DXF (planche active)</button>
+          <button type="button" class="btn" id="bCopy">Copier SVG (planche active)</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <div id="copyBox" hidden><textarea id="copyArea" readonly></textarea></div>
+        </div>
+      </form>
+    </div>
+
+    <section class="card parts" aria-label="Liste des pièces">
+      <h2>Nomenclature des pièces</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pièce</th>
+              <th class="n">Quantité</th>
+              <th class="n">Dimensions (mm)</th>
+            </tr>
+          </thead>
+          <tbody id="partsBody"></tbody>
+        </table>
+      </div>
+      <p class="foot">Les dimensions incluent les tenons et languettes. Les séparateurs croisés s'emboîtent à mi-hauteur avec compensation de kerf.</p>
+    </section>
+  </div>
+
+  <script>
+  var BoxGeo = (function () {
+    "use strict";
+    var EPS = 1e-6;
+    function r4(v) { return Math.round(v * 1e4) / 1e4; }
+
+    function clean(raw) {
+      var p = (raw || []).map(function (q) { return [r4(q[0]), r4(q[1])]; });
+      var changed = true;
+      while (changed) {
+        changed = false;
+        var out = [];
+        for (var i = 0; i < p.length; i++) {
+          var l = out[out.length - 1];
+          if (!l || Math.abs(l[0] - p[i][0]) > EPS || Math.abs(l[1] - p[i][1]) > EPS) out.push(p[i]);
+        }
+        while (out.length > 1 &&
+          Math.abs(out[0][0] - out[out.length - 1][0]) <= EPS &&
+          Math.abs(out[0][1] - out[out.length - 1][1]) <= EPS) out.pop();
+        var n = out.length;
+        for (var j = 0; j < n && n >= 3; j++) {
+          var A = out[(j + n - 1) % n], B = out[j], C = out[(j + 1) % n];
+          var cross = (B[0] - A[0]) * (C[1] - B[1]) - (B[1] - A[1]) * (C[0] - B[0]);
+          if (Math.abs(cross) < EPS) { out.splice(j, 1); changed = true; break; }
+        }
+        p = out;
+      }
+      return p;
+    }
+
+    function rectOutline(w, h, e) {
+      var edges = e || {};
+      var pts = [];
+      function add(sx, sy, dx, dy, nx, ny, L, iv, rev) {
+        var list = (iv || []).slice();
+        if (rev) {
+          list = list.map(function (s) { return { a: L - s.b, b: L - s.a, d: s.d }; }).reverse();
+        }
+        pts.push([sx, sy]);
+        list.forEach(function (s) {
+          var ax = sx + dx * s.a, ay = sy + dy * s.a;
+          var bx = sx + dx * s.b, by = sy + dy * s.b;
+          var ox = -nx * s.d, oy = -ny * s.d;
+          pts.push([ax, ay], [ax + ox, ay + oy], [bx + ox, by + oy], [bx, by]);
+        });
+      }
+      add(0, 0, 1, 0, 0, -1, w, edges.bottom, false);
+      add(w, 0, 0, 1, 1, 0, h, edges.right, false);
+      add(w, h, -1, 0, 0, 1, w, edges.top, true);
+      add(0, h, 0, -1, -1, 0, h, edges.left, true);
+      return clean(pts);
+    }
+
+    function rectHole(x0, y0, x1, y1) {
+      return clean([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+    }
+
+    function fingerHole(x0, y0, x1, y1, kerf) {
+      var k2 = (kerf || 0) / 2;
+      return rectHole(x0 + k2, y0 + k2, x1 - k2, y1 - k2);
+    }
+
+    function circleHole(cx, cy, diameter, segments) {
+      var r = diameter / 2, n = Math.max(16, segments || 32), pts = [];
+      for (var i = 0; i < n; i++) {
+        var a = Math.PI * 2 * i / n;
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      return clean(pts);
+    }
+
+    function oddCount(L, target, T) {
+      var t = Math.max(4, target || 12);
+      var n = 2 * Math.floor(Math.max(t, L) / t / 2) + 1;
+      if (n < 3) n = 3;
+      while (n > 3 && L / n < Math.max(2, T * 1.2)) n -= 2;
+      return n;
+    }
+
+    function fingers(off, L, N, par, depth, kerf) {
+      if (!L || L <= 0 || !N || N < 1) return [];
+      var f = L / N, out = [], k2 = (kerf || 0) / 2;
+      for (var i = 0; i < N; i++) {
+        if (i % 2 !== par) continue;
+        var a = off + i * f, b = a + f;
+        if (depth > 0) {
+          if (i > 0) a += k2;
+          if (i < N - 1) b -= k2;
+        } else if (depth < 0) {
+          if (i > 0) a -= k2;
+          if (i < N - 1) b += k2;
+        }
+        if (b - a > 0.2) out.push({ a: a, b: b, d: depth });
+      }
+      return out;
+    }
+
+    function bbox(pts) {
+      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      pts.forEach(function (q) {
+        if (q[0] < x0) x0 = q[0];
+        if (q[0] > x1) x1 = q[0];
+        if (q[1] < y0) y0 = q[1];
+        if (q[1] > y1) y1 = q[1];
+      });
+      return { minx: x0, miny: y0, maxx: x1, maxy: y1, w: x1 - x0, h: y1 - y0 };
+    }
+
+    function makePanel(id, name, count, w, h, edges, holes, engrave) {
+      var outline = rectOutline(Math.max(1, w), Math.max(1, h), edges || {});
+      var bb = bbox(outline);
+      return {
+        id: id,
+        name: name,
+        count: Math.max(1, Math.round(count || 1)),
+        outline: outline,
+        holes: (holes || []).filter(function (hl) { return hl && hl.length >= 3; }),
+        engrave: engrave || [],
+        minx: bb.minx,
+        miny: bb.miny,
+        maxx: bb.maxx,
+        maxy: bb.maxy,
+        w: bb.w,
+        h: bb.h
+      };
+    }
+
+    function validate(p) {
+      var T = p.T;
+      if (!(p.W > 0 && p.D > 0 && p.H > 0)) return "Les dimensions intérieures doivent être positives.";
+      if (!(T >= 0.5 && T <= 25)) return "L'épaisseur doit être comprise entre 0,5 et 25 mm.";
+      if (!(p.kerf >= 0 && p.kerf < T / 2)) return "Le kerf doit être inférieur à la moitié de l'épaisseur.";
+      if (!(p.finger >= 2 * T)) return "Le tenon visé doit mesurer au moins 2 × l'épaisseur.";
+      if (!(p.sheetW > 20 && p.sheetH > 20)) return "Indiquez des dimensions de planche valides.";
+
+      if (p.mode === "dividers") {
+        if (!(p.cols >= 1 && p.rows >= 1 && p.cols <= 20 && p.rows <= 20)) return "Colonnes et rangées entre 1 et 20.";
+        if (!(p.Hd > 2 * T && p.Hd <= p.H + 1e-9)) return "Hauteur des séparateurs : entre 2×T et H.";
+        var c = (p.W - (p.cols - 1) * T) / p.cols;
+        var d = (p.D - (p.rows - 1) * T) / p.rows;
+        if (c < 4 || d < 4) return "Compartiments trop étroits (< 4 mm) : réduisez colonnes/rangées ou agrandissez la boîte.";
+      } else if (p.mode === "drawers") {
+        if (!(p.dCols >= 1 && p.dRows >= 1 && p.dCols <= 6 && p.dRows <= 10)) return "Colonnes (1..6) et étages (1..10) de tiroirs invalides.";
+        var slotH = (p.H - (p.dRows - 1) * T) / p.dRows;
+        var drawerH = slotH - p.clearance * 2;
+        if (drawerH < 3 * T + 4) return "Hauteur utile par tiroir insuffisante : augmentez H ou réduisez les étages.";
+        var slotW = (p.W - (p.dCols - 1) * T) / p.dCols;
+        if (slotW - p.clearance * 2 < 20) return "Largeur par tiroir insuffisante : augmentez W ou réduisez les colonnes.";
+        if (p.drawerHandle === "knob" && !(p.drawerHandleDiameter >= 2 && p.drawerHandleDiameter <= 12)) return "Le diamètre du trou de fixation doit être compris entre 2 et 12 mm.";
+        if (p.drawerHandle === "finger" && Math.min(slotW - p.clearance * 2, drawerH) < 29) return "Façade trop petite pour un trou de préhension de 25 mm.";
+        if (p.drawerDividers) {
+          var innerW = Math.max(8, slotW - p.clearance * 2 - 2 * T);
+          var innerD = Math.max(8, p.D - p.clearance - 2 * T);
+          var dc = (innerW - (p.ddCols - 1) * T) / p.ddCols;
+          var dd = (innerD - (p.ddRows - 1) * T) / p.ddRows;
+          if (dc < 4 || dd < 4) return "Compartiments intérieurs de tiroir trop étroits (< 4 mm).";
+        }
+      } else if (p.mode === "slides") {
+        if (!(p.slideLevels >= 1 && p.slideLevels <= 12)) return "Nombre de niveaux de glissières entre 1 et 12.";
+        if (p.H / p.slideLevels < T * 2.5) return "Hauteur par niveau de glissière trop faible : augmentez H ou réduisez les niveaux.";
+      }
+      return null;
+    }
+
+    function build(p) {
+      var T = p.T, k = p.kerf, W = p.W, D = p.D, H = p.H;
+      var X = W + 2 * T, Y = D + 2 * T, Z = H + 2 * T;
+      var panels = [];
+      var Nv = oddCount(Z, p.finger, T);
+      var Nw = oddCount(W, p.finger, T);
+      var Nd = oddCount(D, p.finger, T);
+      var half = (T - k) / 2;
+
+      var stackTop = Math.max(0, Math.round(p.stackTop || 0));
+      var stackBot = Math.max(0, Math.round(p.stackBot || 0));
+      var stackSide = Math.max(0, Math.round(p.stackSide || 0));
+      var stackCount = (1 + stackTop + stackBot) * (1 + stackSide);
+      var sharedStack = p.stackMode === "shared" && stackCount > 1;
+
+      var c = W, d = D, anchor = false;
+      var drawerOuter = null, drawerInner = null, ddCols = 1, ddRows = 1;
+      var drawerSlots = [];
+      var slideLevelsMeta = [];
+
+      if (p.mode === "dividers") {
+        var cols = p.cols, rows = p.rows, Hd = p.Hd;
+        c = (W - (cols - 1) * T) / cols;
+        d = (D - (rows - 1) * T) / rows;
+        anchor = !!p.anchor && (Hd - 2 * T >= T);
+
+        panels.push(makePanel("fond", "Fond", stackCount, W, D, {
+          bottom: fingers(0, W, Nw, 0, -T, k),
+          top: fingers(0, W, Nw, 0, -T, k),
+          left: fingers(0, D, Nd, 0, -T, k),
+          right: fingers(0, D, Nd, 0, -T, k)
+        }, []));
+
+        var holesFB = [];
+        if (anchor) {
+          for (var i = 1; i < cols; i++) {
+            var cx = T + i * c + (i - 1) * T + T / 2;
+            holesFB.push(fingerHole(cx - half, T, cx + half, T + Hd, k));
+          }
+        }
+        panels.push(makePanel("paroi-av-ar", "Paroi avant / arrière", 2 * stackCount, X, Z, {
+          bottom: fingers(T, W, Nw, 0, T, k),
+          top: fingers(T, W, Nw, 0, T, k),
+          left: fingers(0, Z, Nv, 1, T, k),
+          right: fingers(0, Z, Nv, 1, T, k)
+        }, holesFB));
+
+        var holesLR = [];
+        if (anchor) {
+          for (var j = 1; j < rows; j++) {
+            var cy = T + j * d + (j - 1) * T + T / 2;
+            holesLR.push(fingerHole(cy - half, T, cy + half, T + Hd, k));
+          }
+        }
+        if (p.slidingLid) {
+          var grooveZ0 = T + H - T;
+          var grooveZ1 = T + H;
+          holesLR.push(rectHole(0, grooveZ0 + k / 2, D + T, grooveZ1 - k / 2));
+        }
+        panels.push(makePanel("paroi-g-d", "Paroi gauche / droite", 2 * stackCount, Y, Z, {
+          bottom: fingers(T, D, Nd, 0, T, k),
+          top: fingers(T, D, Nd, 0, T, k),
+          left: fingers(0, Z, Nv, 0, T, k),
+          right: fingers(0, Z, Nv, 0, T, k)
+        }, holesLR));
+
+        function sideTabs() {
+          return anchor ? [{ a: k / 2, b: Hd - k / 2, d: -T }] : [];
+        }
+        if (cols > 1) {
+          var slotsA = [];
+          for (var r = 1; r < rows; r++) {
+            var ca = r * d + (r - 1) * T + T / 2;
+            slotsA.push({ a: ca - half, b: ca + half, d: Hd / 2 });
+          }
+          panels.push(makePanel("sep-col", "Séparateur de colonne", (cols - 1) * stackCount, D, Hd, {
+            bottom: [], top: slotsA, left: sideTabs(), right: sideTabs()
+          }, []));
+        }
+        if (rows > 1) {
+          var slotsB = [];
+          for (var q = 1; q < cols; q++) {
+            var cb = q * c + (q - 1) * T + T / 2;
+            slotsB.push({ a: cb - half, b: cb + half, d: Hd / 2 });
+          }
+          panels.push(makePanel("sep-rang", "Séparateur de rangée", (rows - 1) * stackCount, W, Hd, {
+            bottom: slotsB, top: [], left: sideTabs(), right: sideTabs()
+          }, []));
+        }
+        if (p.slidingLid) {
+          var lidW = W + T;
+          var lidD = D + T * 0.6;
+          panels.push(makePanel("couvercle", "Couvercle coulissant", stackCount, lidW, lidD, {}, []));
+        }
+      } else if (p.mode === "drawers") {
+        var dCols = p.dCols, dRows = p.dRows, cl = p.clearance;
+        var grooveMode = p.slideStyle === "groove";
+        var slotW = (W - (dCols - 1) * T) / dCols;
+        var slotH = (H - (dRows - 1) * T) / dRows;
+        var drwOuterW = Math.max(16, slotW - 2 * cl);
+        var drwOuterD = Math.max(16, D - cl);
+        var drwOuterH = Math.max(12, slotH - 2 * cl);
+        drawerOuter = { w: drwOuterW, d: drwOuterD, h: drwOuterH };
+
+        var drwInnerW = Math.max(8, drwOuterW - 2 * T);
+        var drwInnerD = Math.max(8, drwOuterD - 2 * T);
+        var drwInnerH = Math.max(6, drwOuterH - T);
+        drawerInner = { w: drwInnerW, d: drwInnerD, h: drwInnerH };
+
+        panels.push(makePanel("caisson-fond-haut", "Fond & plafond caisson", 2 * stackCount, X, Y, {
+          bottom: fingers(T, W, Nw, 0, T, k),
+          top: fingers(T, W, Nw, 0, T, k),
+          left: fingers(T, D, Nd, 0, T, k),
+          right: fingers(T, D, Nd, 0, T, k)
+        }, []));
+
+        var sideHoles = [];
+        var shelfCols = dCols - 1;
+        var shelfRows = dRows - 1;
+        for (var sr = 0; sr < shelfRows; sr++) {
+          var zShelf = T + (sr + 1) * slotH + sr * T;
+          sideHoles.push(fingerHole(T, zShelf, T + D, zShelf + T, k));
+        }
+
+        for (var rIdx = 0; rIdx < dRows; rIdx++) {
+          var zSlotBase = T + rIdx * (slotH + T);
+          var zDrwBase = zSlotBase + cl;
+          var zDrwTop = zDrwBase + drwOuterH;
+          for (var cIdx = 0; cIdx < dCols; cIdx++) {
+            var xSlotBase = T + cIdx * (slotW + T);
+            var xDrwBase = xSlotBase + cl;
+            drawerSlots.push({
+              col: cIdx,
+              row: rIdx,
+              x0: xDrwBase,
+              x1: xDrwBase + drwOuterW,
+              y0: T,
+              y1: T + drwOuterD,
+              z0: zDrwBase,
+              z1: zDrwTop
+            });
+            if (grooveMode) {
+              if (cIdx === 0) {
+                sideHoles.push(rectHole(T, zDrwBase + k / 2, T + drwOuterD, zDrwTop - k / 2));
+              }
+              if (cIdx === dCols - 1) {
+                sideHoles.push(rectHole(T, zDrwBase + k / 2, T + drwOuterD, zDrwTop - k / 2));
+              }
+            }
+          }
+          if (!grooveMode && rIdx < dRows - 1) {
+            slideLevelsMeta.push({ zCleat0: zDrwTop, zCleat1: zDrwTop + T });
+          }
+        }
+
+        panels.push(makePanel("caisson-joue", "Joue gauche / droite caisson", 2 * stackCount, Y, H, {
+          bottom: fingers(T, D, Nd, 0, T, k),
+          top: fingers(T, D, Nd, 0, T, k),
+          left: fingers(0, H, oddCount(H, p.finger, T), 0, T, k),
+          right: fingers(0, H, oddCount(H, p.finger, T), 0, T, k)
+        }, sideHoles));
+
+        panels.push(makePanel("caisson-fond-ar", "Fond arrière caisson", stackCount, W, H, {
+          bottom: fingers(0, W, Nw, 0, T, k),
+          top: fingers(0, W, Nw, 0, T, k),
+          left: fingers(0, H, oddCount(H, p.finger, T), 1, T, k),
+          right: fingers(0, H, oddCount(H, p.finger, T), 1, T, k)
+        }, []));
+
+        if (shelfRows > 0) {
+          panels.push(makePanel("etagere-hor", "Étagère horizontale caisson", shelfRows * stackCount, W, D, {
+            bottom: fingers(0, W, Nw, 0, -T, k),
+            top: fingers(0, W, Nw, 0, -T, k),
+            left: fingers(0, D, Nd, 0, -T, k),
+            right: fingers(0, D, Nd, 0, -T, k)
+          }, []));
+        }
+
+        if (shelfCols > 0) {
+          panels.push(makePanel("montant-vert", "Montant vertical caisson", shelfCols * stackCount, D, H, {
+            bottom: fingers(0, D, Nd, 0, -T, k),
+            top: fingers(0, D, Nd, 0, -T, k),
+            left: fingers(0, H, oddCount(H, p.finger, T), 0, -T, k),
+            right: fingers(0, H, oddCount(H, p.finger, T), 0, -T, k)
+          }, []));
+        }
+
+        if (!grooveMode && slideLevelsMeta.length > 0) {
+          panels.push(makePanel("tasseau-glissiere", "Tasseau de glissière", slideLevelsMeta.length * 2 * stackCount, D * 0.85, T, {}, []));
+        }
+
+        var totalDrawers = dCols * dRows * stackCount;
+        var frontW = p.frontStyle === "overlay" ? drwOuterW + 2 * T : drwOuterW;
+        var frontH = p.frontStyle === "overlay" ? drwOuterH + T : drwOuterH;
+
+        var facadeHoles = [];
+        if (p.drawerHandle === "finger") {
+          facadeHoles.push(circleHole(frontW / 2, frontH / 2, 25, 40));
+        } else if (p.drawerHandle === "knob") {
+          facadeHoles.push(circleHole(frontW / 2, frontH / 2, p.drawerHandleDiameter || 4.5, 32));
+        }
+        panels.push(makePanel("tiroir-facade", "Façade de tiroir", totalDrawers, frontW, frontH, {
+          bottom: fingers(0, drwOuterW, oddCount(drwOuterW, p.finger, T), 0, -T, k),
+          left: fingers(0, drwOuterH, oddCount(drwOuterH, p.finger, T), 0, -T, k),
+          right: fingers(0, drwOuterH, oddCount(drwOuterH, p.finger, T), 0, -T, k),
+          top: []
+        }, facadeHoles));
+
+        panels.push(makePanel("tiroir-arriere", "Arrière de tiroir", totalDrawers, drwOuterW, drwOuterH, {
+          bottom: fingers(0, drwOuterW, oddCount(drwOuterW, p.finger, T), 0, -T, k),
+          left: fingers(0, drwOuterH, oddCount(drwOuterH, p.finger, T), 0, -T, k),
+          right: fingers(0, drwOuterH, oddCount(drwOuterH, p.finger, T), 0, -T, k),
+          top: []
+        }, []));
+
+        var drwSideTabs = grooveMode
+          ? [{ a: 0, b: drwOuterD, d: -Math.min(T, cl * 0.85 + k / 2) }]
+          : [];
+        panels.push(makePanel("tiroir-cote", "Côté de tiroir", totalDrawers * 2, drwOuterD, drwOuterH, {
+          bottom: fingers(0, drwOuterD, oddCount(drwOuterD, p.finger, T), 0, -T, k),
+          left: fingers(0, drwOuterH, oddCount(drwOuterH, p.finger, T), 1, T, k),
+          right: fingers(0, drwOuterH, oddCount(drwOuterH, p.finger, T), 1, T, k),
+          top: drwSideTabs
+        }, []));
+
+        panels.push(makePanel("tiroir-fond", "Fond de tiroir", totalDrawers, drwInnerW, drwInnerD, {
+          bottom: fingers(0, drwInnerW, oddCount(drwInnerW, p.finger, T), 0, -T, k),
+          top: fingers(0, drwInnerW, oddCount(drwInnerW, p.finger, T), 0, -T, k),
+          left: fingers(0, drwInnerD, oddCount(drwInnerD, p.finger, T), 0, -T, k),
+          right: fingers(0, drwInnerD, oddCount(drwInnerD, p.finger, T), 0, -T, k)
+        }, []));
+
+        if (p.drawerDividers) {
+          ddCols = Math.max(1, Math.round(p.ddCols || 1));
+          ddRows = Math.max(1, Math.round(p.ddRows || 1));
+          var ddH = p.ddH && p.ddH > 0 ? Math.min(drwInnerH, p.ddH) : drwInnerH;
+          var dcW = (drwInnerW - (ddCols - 1) * T) / ddCols;
+          var ddD = (drwInnerD - (ddRows - 1) * T) / ddRows;
+          var dAnchor = !!p.drawerAnchor && (ddH - 2 * T >= T);
+          var dSideTab = dAnchor ? [{ a: k / 2, b: ddH - k / 2, d: -T }] : [];
+
+          if (ddCols > 1) {
+            var dSlotsCol = [];
+            for (var dr = 1; dr < ddRows; dr++) {
+              var dca = dr * ddD + (dr - 1) * T + T / 2;
+              dSlotsCol.push({ a: dca - half, b: dca + half, d: ddH / 2 });
+            }
+            panels.push(makePanel("tiroir-sep-col", "Séparateur tiroir (colonne)", (ddCols - 1) * totalDrawers, drwInnerD, ddH, {
+              bottom: [], top: dSlotsCol, left: dSideTab, right: dSideTab
+            }, []));
+          }
+          if (ddRows > 1) {
+            var dSlotsRow = [];
+            for (var dq = 1; dq < ddCols; dq++) {
+              var dcb = dq * dcW + (dq - 1) * T + T / 2;
+              dSlotsRow.push({ a: dcb - half, b: dcb + half, d: ddH / 2 });
+            }
+            panels.push(makePanel("tiroir-sep-rang", "Séparateur tiroir (rangée)", (ddRows - 1) * totalDrawers, drwInnerW, ddH, {
+              bottom: dSlotsRow, top: [], left: dSideTab, right: dSideTab
+            }, []));
+          }
+        }
+      } else {
+        var levels = Math.max(1, Math.round(p.slideLevels || 1));
+        var pitchZ = H / levels;
+        for (var lv = 0; lv < levels; lv++) {
+          slideLevelsMeta.push({
+            index: lv,
+            zBase: T + lv * pitchZ + pitchZ * 0.5
+          });
+        }
+
+        panels.push(makePanel("gliss-fond", "Fond", stackCount, W, D, {
+          bottom: fingers(0, W, Nw, 0, -T, k),
+          top: fingers(0, W, Nw, 0, -T, k),
+          left: fingers(0, D, Nd, 0, -T, k),
+          right: fingers(0, D, Nd, 0, -T, k)
+        }, []));
+
+        panels.push(makePanel("gliss-av-ar", "Paroi avant / arrière", 2 * stackCount, X, Z, {
+          bottom: fingers(T, W, Nw, 0, T, k),
+          top: fingers(T, W, Nw, 0, T, k),
+          left: fingers(0, Z, Nv, 1, T, k),
+          right: fingers(0, Z, Nv, 1, T, k)
+        }, []));
+
+        var glHoles = [];
+        if (p.slideMode === "slot") {
+          slideLevelsMeta.forEach(function (sl) {
+            glHoles.push(rectHole(T, sl.zBase - T / 2 + k / 2, T + D, sl.zBase + T / 2 - k / 2));
+          });
+        }
+        panels.push(makePanel("gliss-joue", "Joue gauche / droite", 2 * stackCount, Y, Z, {
+          bottom: fingers(T, D, Nd, 0, T, k),
+          top: fingers(T, D, Nd, 0, T, k),
+          left: fingers(0, Z, Nv, 0, T, k),
+          right: fingers(0, Z, Nv, 0, T, k)
+        }, glHoles));
+
+        if (p.slideMode === "cleat") {
+          panels.push(makePanel("gliss-rail", "Rail / tasseau glissière", levels * 2 * stackCount, D * 0.9, T, {}, []));
+        }
+
+        if (p.slideTrays) {
+          var trayW = Math.max(12, W - 2 * T - 1);
+          var trayD = Math.max(12, D - T);
+          panels.push(makePanel("plateau-coul", "Plateau coulissant", levels * stackCount, trayW, trayD, {}, []));
+        }
+      }
+
+      return {
+        panels: panels,
+        X: X,
+        Y: Y,
+        Z: Z,
+        c: c,
+        d: d,
+        anchor: anchor,
+        drawerOuter: drawerOuter,
+        drawerInner: drawerInner,
+        ddCols: ddCols,
+        ddRows: ddRows,
+        drawerSlots: drawerSlots,
+        slideLevelsMeta: slideLevelsMeta,
+        stackCount: stackCount,
+        sharedStack: sharedStack
+      };
+    }
+
+    function solids(p, m) {
+      var T = p.T, X = m.X, Y = m.Y, Z = m.Z;
+      var boxes = [];
+
+      function addBox(kind, x0, y0, z0, x1, y1, z1, glass, extra) {
+        if (x1 <= x0 + 1e-6 || y1 <= y0 + 1e-6 || z1 <= z0 + 1e-6) return;
+        var b = { kind: kind, x0: x0, y0: y0, z0: z0, x1: x1, y1: y1, z1: z1, glass: !!glass };
+        if (extra) {
+          for (var key in extra) b[key] = extra[key];
+        }
+        boxes.push(b);
+      }
+
+      var topN = Math.max(0, Math.round(p.stackTop || 0));
+      var botN = Math.max(0, Math.round(p.stackBot || 0));
+      var sideN = Math.max(0, Math.round(p.stackSide || 0));
+      var shared = m.sharedStack;
+      var stepX = shared ? (X - T) : (X + 6);
+      var stepZ = shared ? (Z - T) : (Z + 6);
+
+      for (var sx = 0; sx <= sideN; sx++) {
+        for (var sz = -botN; sz <= topN; sz++) {
+          var ox = sx * stepX;
+          var oy = 0;
+          var oz = sz * stepZ;
+
+          if (p.mode === "dividers") {
+            addBox("fond", ox + T, oy + T, oz, ox + X - T, oy + Y - T, oz + T, false);
+            addBox("av", ox, oy, oz, ox + X, oy + T, oz + Z, true);
+            addBox("ar", ox, oy + Y - T, oz, ox + X, oy + Y, oz + Z, false);
+            addBox("g", ox, oy + T, oz, ox + T, oy + Y - T, oz + Z, false);
+            addBox("d", ox + X - T, oy + T, oz, ox + X, oy + Y - T, oz + Z, true);
+
+            var Hd = p.Hd;
+            var ys = [], xs = [];
+            for (var j = 1; j < p.rows; j++) ys.push(oy + T + j * m.d + (j - 1) * T);
+            for (var i = 1; i < p.cols; i++) xs.push(ox + T + i * m.c + (i - 1) * T);
+
+            for (i = 0; i < xs.length; i++) {
+              var curY = oy + T;
+              for (j = 0; j < ys.length; j++) {
+                if (ys[j] > curY + 1e-6) addBox("sep", xs[i], curY, oz + T, xs[i] + T, ys[j], oz + T + Hd, false);
+                addBox("sep", xs[i], ys[j], oz + T, xs[i] + T, ys[j] + T, oz + T + Hd, false);
+                curY = ys[j] + T;
+              }
+              if (oy + Y - T > curY + 1e-6) addBox("sep", xs[i], curY, oz + T, xs[i] + T, oy + Y - T, oz + T + Hd, false);
+            }
+
+            for (j = 0; j < ys.length; j++) {
+              var curX = ox + T;
+              for (i = 0; i < xs.length; i++) {
+                if (xs[i] > curX + 1e-6) addBox("sep", curX, ys[j], oz + T, xs[i], ys[j] + T, oz + T + Hd, false);
+                curX = xs[i] + T;
+              }
+              if (ox + X - T > curX + 1e-6) addBox("sep", curX, ys[j], oz + T, ox + X - T, ys[j] + T, oz + T + Hd, false);
+            }
+
+            if (p.slidingLid) {
+              addBox("lid", ox + T * 0.5, oy + T * 0.5, oz + Z - T, ox + X - T * 0.5, oy + Y - T * 0.2, oz + Z, true);
+            }
+          } else if (p.mode === "drawers") {
+            addBox("fond", ox, oy, oz, ox + X, oy + Y, oz + T, false);
+            addBox("top", ox, oy, oz + Z - T, ox + X, oy + Y, oz + Z, true);
+            addBox("ar", ox + T, oy + Y - T, oz + T, ox + X - T, oy + Y, oz + Z - T, false);
+            addBox("g", ox, oy + T, oz + T, ox + T, oy + Y - T, oz + Z - T, false);
+            addBox("d", ox + X - T, oy + T, oz + T, ox + X, oy + Y - T, oz + Z - T, true);
+
+            var slotW = (p.W - (p.dCols - 1) * T) / p.dCols;
+            var slotH = (p.H - (p.dRows - 1) * T) / p.dRows;
+
+            for (var sc = 1; sc < p.dCols; sc++) {
+              var sxPos = ox + T + sc * slotW + (sc - 1) * T;
+              addBox("sep", sxPos, oy + T, oz + T, sxPos + T, oy + Y - T, oz + Z - T, false);
+            }
+            for (var sr = 1; sr < p.dRows; sr++) {
+              var szPos = oz + T + sr * slotH + (sr - 1) * T;
+              addBox("sep", ox + T, oy + T, szPos, ox + X - T, oy + Y - T, szPos + T, false);
+            }
+
+            (m.drawerSlots || []).forEach(function (ds) {
+              var dx0 = ox + ds.x0;
+              var dx1 = ox + ds.x1;
+              var dy0 = oy + ds.y0;
+              var dy1 = oy + ds.y1;
+              var dz0 = oz + ds.z0;
+              var dz1 = oz + ds.z1;
+              var fExt = p.frontStyle === "overlay" ? T : 0;
+
+              addBox("drawer", dx0 + T, dy0 + T, dz0, dx1 - T, dy1 - T, dz0 + T, false);
+              addBox("drawer", dx0 - fExt, dy0, dz0, dx1 + fExt, dy0 + T, dz1 + (p.frontStyle === "overlay" ? T : 0), false);
+              addBox("drawer", dx0 + T, dy1 - T, dz0, dx1 - T, dy1, dz1, false);
+              addBox("drawer", dx0, dy0 + T, dz0, dx0 + T, dy1 - T, dz1, false);
+              addBox("drawer", dx1 - T, dy0 + T, dz0, dx1, dy1 - T, dz1, false);
+
+              if (p.drawerDividers && m.ddCols >= 1 && m.ddRows >= 1) {
+                var diX0 = dx0 + T, diX1 = dx1 - T;
+                var diY0 = dy0 + T, diY1 = dy1 - T;
+                var diZ0 = dz0 + T;
+                var ddH = p.ddH && p.ddH > 0 ? Math.min(dz1 - diZ0, p.ddH) : (dz1 - diZ0);
+                var innerW = diX1 - diX0;
+                var innerD = diY1 - diY0;
+                var cStep = (innerW - (m.ddCols - 1) * T) / m.ddCols;
+                var dStep = (innerD - (m.ddRows - 1) * T) / m.ddRows;
+
+                for (var ci = 1; ci < m.ddCols; ci++) {
+                  var cx = diX0 + ci * cStep + (ci - 1) * T;
+                  addBox("drawer", cx, diY0, diZ0, cx + T, diY1, diZ0 + ddH, false);
+                }
+                for (var ri = 1; ri < m.ddRows; ri++) {
+                  var cy = diY0 + ri * dStep + (ri - 1) * T;
+                  addBox("drawer", diX0, cy, diZ0, diX1, cy + T, diZ0 + ddH, false);
+                }
+              }
+            });
+          } else {
+            addBox("fond", ox + T, oy + T, oz, ox + X - T, oy + Y - T, oz + T, false);
+            addBox("av", ox, oy, oz, ox + X, oy + T, oz + Z, true);
+            addBox("ar", ox, oy + Y - T, oz, ox + X, oy + Y, oz + Z, false);
+            addBox("g", ox, oy + T, oz, ox + T, oy + Y - T, oz + Z, false);
+            addBox("d", ox + X - T, oy + T, oz, ox + X, oy + Y - T, oz + Z, true);
+
+            (m.slideLevelsMeta || []).forEach(function (sl) {
+              var zMid = oz + sl.zBase;
+              if (p.slideMode === "cleat") {
+                addBox("rail", ox + T, oy + T, zMid - T, ox + T + T, oy + Y - T, zMid, false);
+                addBox("rail", ox + X - 2 * T, oy + T, zMid - T, ox + X - T, oy + Y - T, zMid, false);
+              }
+              if (p.slideTrays) {
+                addBox("slideTray", ox + 2 * T, oy + T, zMid, ox + X - 2 * T, oy + Y - T * 0.5, zMid + T, true);
+              }
+            });
+          }
+        }
+      }
+      return boxes;
+    }
+
+    // Imbrication libre v1 : placement par coins candidats, rotations 0/90/180/270.
+    // Le contrôle utilise les rectangles englobants : conservateur, donc sûr mais
+    // moins compact qu'un véritable nesting polygonal.
+    function autoPackPlates(panels, sheetW, sheetH, margin, gap) {
+      var mrg = Math.max(0, margin == null ? 4 : margin);
+      var gp = Math.max(0, gap == null ? 5 : gap);
+      var availW = sheetW - 2 * mrg, availH = sheetH - 2 * mrg;
+      var expanded = [];
+      (panels || []).forEach(function (pn, pi) {
+        for (var c = 0; c < pn.count; c++) expanded.push({ pi: pi, w: pn.w, h: pn.h, area: pn.w * pn.h, long: Math.max(pn.w, pn.h) });
+      });
+      // Balanced : grandes pièces d'abord, avec un ordre stable.
+      expanded.sort(function (a, b) { return b.area - a.area || b.long - a.long; });
+
+      var plates = [];
+      function newPlate() { var pl = []; plates.push(pl); return pl; }
+      function bounds(it) { return itemBounds(it); }
+      function fits(it, pl) {
+        var b = bounds(it);
+        if (b.x0 < mrg - 1e-6 || b.y0 < mrg - 1e-6 || b.x1 > sheetW - mrg + 1e-6 || b.y1 > sheetH - mrg + 1e-6) return false;
+        for (var i = 0; i < pl.length; i++) {
+          var q = bounds(pl[i]);
+          // Distance rectangulaire minimale. Les pièces doivent garder 5 mm.
+          var dx = Math.max(0, q.x0 - b.x1, b.x0 - q.x1);
+          var dy = Math.max(0, q.y0 - b.y1, b.y0 - q.y1);
+          if (Math.hypot(dx, dy) < gp - 1e-6) return false;
+        }
+        return true;
+      }
+      function findBest(pl, src) {
+        var best = null;
+        var rotations = [0, 90, 180, 270];
+        rotations.forEach(function (rot) {
+          var rw = (rot % 180) ? src.h : src.w;
+          var rh = (rot % 180) ? src.w : src.h;
+          if (rw > availW + 1e-6 || rh > availH + 1e-6) return;
+          var xs = [mrg], ys = [mrg];
+          pl.forEach(function (old) {
+            var ob = bounds(old);
+            xs.push(ob.x1 + gp, ob.x0 - rw - gp);
+            ys.push(ob.y1 + gp, ob.y0 - rh - gp);
+          });
+          xs = Array.from(new Set(xs.map(function(v){return Math.round(v*1000)/1000;}))).filter(function(v){return v >= mrg-1e-6 && v+rw <= sheetW-mrg+1e-6;}).sort(function(a,b){return a-b;});
+          ys = Array.from(new Set(ys.map(function(v){return Math.round(v*1000)/1000;}))).filter(function(v){return v >= mrg-1e-6 && v+rh <= sheetH-mrg+1e-6;}).sort(function(a,b){return a-b;});
+          ys.forEach(function(y) { xs.forEach(function(x) {
+            var it = { pi: src.pi, x:x, y:y, w:src.w, h:src.h, rot:rot };
+            if (!fits(it, pl)) return;
+            var b = bounds(it);
+            // Priorité bas-gauche, puis faible espace résiduel autour de la pièce.
+            var score = y * sheetW + x + (availW-b.w)*(availH-b.h)*0.00001;
+            if (!best || score < best.score) best = { item:it, score:score };
+          }); });
+        });
+        return best && best.item;
+      }
+      var plate = newPlate();
+      expanded.forEach(function(src) {
+        var placed = findBest(plate, src);
+        if (!placed) {
+          plate = newPlate();
+          placed = findBest(plate, src);
+        }
+        // Une pièce trop grande est conservée pour que le contrôle la signale.
+        if (!placed) placed = { pi:src.pi, x:mrg, y:mrg, w:src.w, h:src.h, rot:0 };
+        plate.push(placed);
+      });
+      return plates;
+    }
+
+    function itemBounds(it) {
+      var rw = (it.rot % 180 !== 0) ? it.h : it.w;
+      var rh = (it.rot % 180 !== 0) ? it.w : it.h;
+      return { x0: it.x, y0: it.y, x1: it.x + rw, y1: it.y + rh, w: rw, h: rh };
+    }
+
+    function transformPt(x, y, panel, it) {
+      var lx = x - panel.minx;
+      var ly = panel.maxy - y;
+      var rot = ((it.rot % 360) + 360) % 360;
+      if (rot === 90) {
+        return [it.x + (panel.h - ly), it.y + lx];
+      } else if (rot === 180) {
+        return [it.x + (panel.w - lx), it.y + (panel.h - ly)];
+      } else if (rot === 270) {
+        return [it.x + ly, it.y + (panel.w - lx)];
+      }
+      return [it.x + lx, it.y + ly];
+    }
+
+    function instancePolys(panel, it) {
+      function trList(list) {
+        return (list || []).map(function (q) { return transformPt(q[0], q[1], panel, it); });
+      }
+      return [trList(panel.outline)].concat((panel.holes || []).map(trList));
+    }
+
+    function instanceEngrave(panel, it) {
+      return (panel.engrave || []).map(function (seg) {
+        var a = transformPt(seg[0][0], seg[0][1], panel, it);
+        var b = transformPt(seg[1][0], seg[1][1], panel, it);
+        return [a, b];
+      });
+    }
+
+    function num(v) { return (Math.round(v * 1000) / 1000).toString(); }
+
+    function pathD(pts) {
+      if (!pts || !pts.length) return "";
+      return "M" + pts.map(function (q) { return num(q[0]) + " " + num(q[1]); }).join("L") + "Z";
+    }
+
+    function toSvg(panels, items, sheetW, sheetH, includeEngrave, settings) {
+      var maxX = sheetW, maxY = sheetH;
+      (items || []).forEach(function (it) {
+        var b = itemBounds(it);
+        if (b.x1 > maxX) maxX = b.x1;
+        if (b.y1 > maxY) maxY = b.y1;
+      });
+      var W = Math.ceil(maxX), H = Math.ceil(maxY);
+      var out = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + 'mm" height="' + H + 'mm" viewBox="0 0 ' + W + " " + H + '">',
+        '<!-- LIGHTBURN CUT: speed=' + ((settings && settings.cutSpeed) || 'unset') + ' mm/min; power=' + ((settings && settings.cutPower) || 'unset') + '% -->',
+        '<!-- LIGHTBURN ENGRAVE: speed=' + ((settings && settings.engraveSpeed) || 'unset') + ' mm/min; power=' + ((settings && settings.engravePower) || 'unset') + '% -->',
+        '<g id="CUT" fill="none" stroke="#ff0000" stroke-width="0.1" stroke-linejoin="miter">'
+      ];
+      (items || []).forEach(function (it, idx) {
+        var pn = panels[it.pi];
+        if (!pn) return;
+        var polys = instancePolys(pn, it);
+        out.push('<path id="' + pn.id + "-" + idx + '" d="' + polys.map(pathD).join(" ") + '"/>');
+      });
+      out.push("</g>");
+      if (includeEngrave) {
+        out.push('<g id="ENGRAVE" fill="none" stroke="#0000ff" stroke-width="0.1">');
+        (items || []).forEach(function (it) {
+          var pn = panels[it.pi];
+          if (!pn) return;
+          instanceEngrave(pn, it).forEach(function (seg) {
+            out.push('<line x1="' + num(seg[0][0]) + '" y1="' + num(seg[0][1]) + '" x2="' + num(seg[1][0]) + '" y2="' + num(seg[1][1]) + '"/>');
+          });
+          var eb = itemBounds(it);
+          var labelY = eb.y0 + Math.min(6, eb.h / 3);
+          out.push('<text x="' + num(eb.x0 + eb.w / 2) + '" y="' + num(labelY) + '" font-family="Arial,sans-serif" font-size="4" text-anchor="middle" dominant-baseline="middle" fill="#0000ff" stroke="none">P' + (items.indexOf(it) + 1) + '</text>');
+        });
+        out.push("</g>");
+      }
+      out.push("</svg>", "");
+      return out.join("\n");
+    }
+
+    function toDxf(panels, items, sheetH, includeEngrave, settings) {
+      var H = sheetH || 400;
+      var L = [];
+      function g(code, val) { L.push(String(code)); L.push(String(val)); }
+      g(0, "SECTION"); g(2, "HEADER"); g(9, "$ACADVER"); g(1, "AC1009");
+      g(999, "CUT speed=" + ((settings && settings.cutSpeed) || "unset") + " mm/min power=" + ((settings && settings.cutPower) || "unset") + "%");
+      g(999, "ENGRAVE speed=" + ((settings && settings.engraveSpeed) || "unset") + " mm/min power=" + ((settings && settings.engravePower) || "unset") + "%");
+      g(0, "ENDSEC");
+      g(0, "SECTION"); g(2, "TABLES");
+      g(0, "TABLE"); g(2, "LAYER"); g(70, 2);
+      g(0, "LAYER"); g(2, "CUT"); g(70, 0); g(62, 1); g(6, "CONTINUOUS");
+      g(0, "LAYER"); g(2, "ENGRAVE"); g(70, 0); g(62, 5); g(6, "CONTINUOUS");
+      g(0, "ENDTAB"); g(0, "ENDSEC");
+      g(0, "SECTION"); g(2, "ENTITIES");
+      (items || []).forEach(function (it) {
+        var pn = panels[it.pi];
+        if (!pn) return;
+        instancePolys(pn, it).forEach(function (poly) {
+          g(0, "POLYLINE"); g(8, "CUT"); g(66, 1); g(70, 1);
+          poly.forEach(function (q) {
+            g(0, "VERTEX"); g(8, "CUT"); g(10, num(q[0])); g(20, num(H - q[1])); g(30, 0);
+          });
+          g(0, "SEQEND"); g(8, "CUT");
+        });
+        if (includeEngrave) {
+          instanceEngrave(pn, it).forEach(function (seg) {
+            g(0, "LINE"); g(8, "ENGRAVE");
+            g(10, num(seg[0][0])); g(20, num(H - seg[0][1])); g(30, 0);
+            g(11, num(seg[1][0])); g(21, num(H - seg[1][1])); g(31, 0);
+          });
+          var eb = itemBounds(it);
+          var labelY = eb.y0 + Math.min(6, eb.h / 3);
+          g(0, "TEXT"); g(8, "ENGRAVE");
+          g(10, num(eb.x0 + eb.w / 2)); g(20, num(H - labelY)); g(30, 0);
+          g(40, 4); g(1, "P" + (items.indexOf(it) + 1));
+          g(50, 0); g(72, 1); g(73, 2);
+          g(11, num(eb.x0 + eb.w / 2)); g(21, num(H - labelY)); g(31, 0);
+        }
+      });
+      g(0, "ENDSEC"); g(0, "EOF");
+      return L.join("\n") + "\n";
+    }
+
+    return {
+      build: build,
+      solids: solids,
+      validate: validate,
+      autoPackPlates: autoPackPlates,
+      itemBounds: itemBounds,
+      instancePolys: instancePolys,
+      instanceEngrave: instanceEngrave,
+      toSvg: toSvg,
+      toDxf: toDxf
+    };
+  })();
+  </script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var STORAGE_KEY = "atelier-boites-tiroirs-v2";
+    var state = {
+      mode: "dividers",
+      plates: [[]],
+      activePlate: 0,
+      selected: [],
+      camYaw: 35,
+      camPitch: 26,
+      camZoom: 1,
+      fullscreen: false,
+      theme: "auto",
+      layoutSignature: ""
+    };
+    var currentModel = null;
+    var currentParams = null;
+    var dragCam = null;
+    var dragPiece = null;
+    var rafId = 0;
+
+    function $(id) { return document.getElementById(id); }
+    function setStatus(msg) {
+      var el = $("status");
+      if (el) el.textContent = msg || "";
+    }
+    function fmt(v, n) {
+      if (typeof v !== "number" || !isFinite(v)) return "—";
+      return v.toLocaleString("fr-FR", { maximumFractionDigits: n === undefined ? 1 : n });
+    }
+    function numVal(id, fallback) {
+      var el = $(id);
+      if (!el) return fallback;
+      var raw = String(el.value || "").replace(",", ".").trim();
+      if (raw === "") return fallback;
+      var n = Number(raw);
+      return isFinite(n) ? n : fallback;
+    }
+
+    function readParams() {
+      var W = numVal("iW", 180);
+      var D = numVal("iD", 140);
+      var H = numVal("iH", 150);
+      var hdRaw = numVal("iHd", NaN);
+      var ddhRaw = numVal("iDDH", NaN);
+      return {
+        mode: state.mode,
+        W: W,
+        D: D,
+        H: H,
+        cols: Math.round(numVal("iCols", 3)),
+        rows: Math.round(numVal("iRows", 2)),
+        Hd: isNaN(hdRaw) ? H : hdRaw,
+        anchor: !!($("iAnchor") && $("iAnchor").checked),
+        slidingLid: !!($("iSlidingLid") && $("iSlidingLid").checked),
+        dCols: Math.round(numVal("iDCols", 1)),
+        dRows: Math.round(numVal("iDRows", 3)),
+        clearance: numVal("iClearance", 0.6),
+        slideStyle: $("iSlideStyle") ? $("iSlideStyle").value : "cleat",
+        frontStyle: $("iFrontStyle") ? $("iFrontStyle").value : "inset",
+        drawerHandle: $("iDrawerHandle") ? $("iDrawerHandle").value : "none",
+        drawerHandleDiameter: numVal("iDrawerHandleDiameter", 4.5),
+        drawerDividers: !!($("iDrawerDividers") && $("iDrawerDividers").checked),
+        ddCols: Math.round(numVal("iDDCols", 2)),
+        ddRows: Math.round(numVal("iDDRows", 1)),
+        ddH: isNaN(ddhRaw) ? 0 : ddhRaw,
+        drawerAnchor: !!($("iDrawerAnchor") && $("iDrawerAnchor").checked),
+        slideLevels: Math.round(numVal("iSlideLevels", 4)),
+        slideMode: $("iSlideMode") ? $("iSlideMode").value : "cleat",
+        slideTrays: !!($("iSlideTrays") && $("iSlideTrays").checked),
+        stackTop: Math.max(0, Math.round(numVal("iStackTop", 0))),
+        stackBot: Math.max(0, Math.round(numVal("iStackBot", 0))),
+        stackSide: Math.max(0, Math.round(numVal("iStackSide", 0))),
+        stackMode: $("iStackMode") ? $("iStackMode").value : "separate",
+        T: numVal("iT", 3),
+        kerf: numVal("iKerf", 0.1),
+        finger: numVal("iFinger", 12),
+        sheetW: numVal("iSheetW", 600),
+        sheetH: numVal("iSheetH", 400)
+      };
+    }
+
+    function syncModeSections() {
+      $("fsDividers").hidden = state.mode !== "dividers";
+      $("fsDrawers").hidden = state.mode !== "drawers";
+      $("fsSlides").hidden = state.mode !== "slides";
+      var ddOn = !!($("iDrawerDividers") && $("iDrawerDividers").checked);
+      $("drawerDividerFields").hidden = !ddOn;
+      $("drawerAnchorWrap").hidden = !ddOn;
+      var handleMode = $("iDrawerHandle") ? $("iDrawerHandle").value : "none";
+      $("drawerHandleDiameterWrap").hidden = handleMode !== "knob";
+
+      document.querySelectorAll(".mode-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-mode") === state.mode);
+      });
+    }
+
+    function saveSettings() {
+      var data = { mode: state.mode, theme: state.theme };
+      document.querySelectorAll("#controlsForm input, #controlsForm select, #paneCut .layer-panel input").forEach(function (el) {
+        if (!el.id) return;
+        data[el.id] = el.type === "checkbox" ? el.checked : el.value;
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function loadSettings() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        if (data.mode && ["dividers", "drawers", "slides"].indexOf(data.mode) >= 0) {
+          state.mode = data.mode;
+        }
+        if (data.theme) {
+          state.theme = data.theme;
+          applyTheme();
+        }
+        Object.keys(data).forEach(function (k) {
+          if (k === "mode" || k === "theme") return;
+          var el = $(k);
+          if (!el) return;
+          if (el.type === "checkbox") el.checked = !!data[k];
+          else el.value = data[k];
+        });
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      var root = document.documentElement;
+      if (state.theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        $("bTheme").textContent = "Thème sombre";
+      } else if (state.theme === "light") {
+        root.setAttribute("data-theme", "light");
+        $("bTheme").textContent = "Thème clair";
+      } else {
+        root.removeAttribute("data-theme");
+        $("bTheme").textContent = "Thème auto";
+      }
+    }
+
+    function render3D(p, m) {
+      var svg = $("svg3d");
+      if (!svg) return;
+      var boxes = BoxGeo.solids(p, m) || [];
+      var openFrac = Math.max(0, Math.min(1, (Number($("iOpen") && $("iOpen").value) || 0) / 100));
+      var expFrac = Math.max(0, Math.min(1, (Number($("iExplode") && $("iExplode").value) || 0) / 100));
+      var xray = !!($("iXray") && $("iXray").checked);
+      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (state.theme === "dark") dark = true;
+      if (state.theme === "light") dark = false;
+
+      var yaw = state.camYaw * Math.PI / 180;
+      var pitch = state.camPitch * Math.PI / 180;
+      var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      var cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+      var cx = m.X / 2, cy = m.Y / 2, cz = m.Z / 2;
+
+      function proj(x, y, z) {
+        var dx = x - cx, dy = y - cy, dz = z - cz;
+        if (expFrac > 0) {
+          dx *= 1 + expFrac * 0.25;
+          dy *= 1 + expFrac * 0.25;
+          dz *= 1 + expFrac * 0.35;
+        }
+        var rx = dx * cosY - dy * sinY;
+        var ry = dx * sinY + dy * cosY;
+        var sx = rx;
+        var sy = ry * sinP - dz * cosP;
+        var depth = ry * cosP + dz * sinP;
+        return [sx, sy, depth];
+      }
+
+      var shifted = boxes.map(function (b) {
+        var shiftY = 0;
+        if (b.kind === "drawer") shiftY = -openFrac * Math.max(30, p.D * 0.72);
+        else if (b.kind === "lid" || b.kind === "slideTray") shiftY = -openFrac * Math.max(25, p.D * 0.62);
+        return {
+          kind: b.kind,
+          glass: !!b.glass,
+          x0: b.x0, y0: b.y0 + shiftY, z0: b.z0,
+          x1: b.x1, y1: b.y1 + shiftY, z1: b.z1
+        };
+      });
+
+      var faces = [];
+      function addQuad(pts3, shade, kind, glass) {
+        var p2 = pts3.map(function (q) { return proj(q[0], q[1], q[2]); });
+        var avgDepth = (p2[0][2] + p2[1][2] + p2[2][2] + p2[3][2]) * 0.25;
+        var fill;
+        if (kind === "drawer") fill = dark ? "#8c6d46" : "#dfb984";
+        else if (kind === "sep") fill = dark ? "#5b7c8d" : "#a7c4d1";
+        else if (kind === "rail" || kind === "lid" || kind === "slideTray") fill = dark ? "#4b8b8b" : "#8ec5c5";
+        else fill = dark ? "#9c7d4e" : "#dfc08b";
+
+        var op = glass ? (xray ? 0.22 : 0.42) : (xray ? 0.72 : 1.0);
+        var stroke = dark ? "rgba(255,255,255,0.22)" : "rgba(45,32,16,0.45)";
+        var bright = shade > 0 ? "rgba(255,255,255," + (shade * 0.14).toFixed(2) + ")" : "rgba(0,0,0," + (-shade * 0.16).toFixed(2) + ")";
+        faces.push({
+          pts: p2,
+          depth: avgDepth,
+          fill: fill,
+          bright: bright,
+          stroke: stroke,
+          op: op
+        });
+      }
+
+      shifted.forEach(function (b) {
+        addQuad([[b.x0, b.y0, b.z1], [b.x1, b.y0, b.z1], [b.x1, b.y1, b.z1], [b.x0, b.y1, b.z1]], 0.9, b.kind, b.glass);
+        addQuad([[b.x0, b.y0, b.z0], [b.x1, b.y0, b.z0], [b.x1, b.y0, b.z1], [b.x0, b.y0, b.z1]], 0.2, b.kind, b.glass);
+        addQuad([[b.x1, b.y0, b.z0], [b.x1, b.y1, b.z0], [b.x1, b.y1, b.z1], [b.x1, b.y0, b.z1]], -0.35, b.kind, b.glass);
+        addQuad([[b.x0, b.y1, b.z0], [b.x0, b.y0, b.z0], [b.x0, b.y0, b.z1], [b.x0, b.y1, b.z1]], -0.2, b.kind, b.glass);
+        addQuad([[b.x1, b.y1, b.z0], [b.x0, b.y1, b.z0], [b.x0, b.y1, b.z1], [b.x1, b.y1, b.z1]], -0.6, b.kind, b.glass);
+        addQuad([[b.x0, b.y1, b.z0], [b.x1, b.y1, b.z0], [b.x1, b.y0, b.z0], [b.x0, b.y0, b.z0]], -0.8, b.kind, b.glass);
+      });
+
+      faces.sort(function (a, b) { return b.depth - a.depth; });
+
+      var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      var out = [];
+      faces.forEach(function (f) {
+        var ptsStr = f.pts.map(function (q) {
+          var sx = q[0] / state.camZoom;
+          var sy = q[1] / state.camZoom;
+          if (sx < minX) minX = sx;
+          if (sx > maxX) maxX = sx;
+          if (sy < minY) minY = sy;
+          if (sy > maxY) maxY = sy;
+          return sx.toFixed(1) + "," + sy.toFixed(1);
+        }).join(" ");
+        out.push('<polygon points="' + ptsStr + '" fill="' + f.fill + '" stroke="' + f.stroke + '" stroke-width="0.9" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill-opacity="' + f.op + '" stroke-opacity="' + Math.min(1, f.op + 0.25) + '"/>');
+        if (f.bright) {
+          out.push('<polygon points="' + ptsStr + '" fill="' + f.bright + '" stroke="none" fill-opacity="' + f.op + '"/>');
+        }
+      });
+
+      if (!isFinite(minX)) {
+        minX = -80; minY = -60; maxX = 80; maxY = 60;
+      }
+      var pad = Math.max(20, Math.max(maxX - minX, maxY - minY) * 0.08);
+      svg.setAttribute("viewBox", [
+        (minX - pad).toFixed(1),
+        (minY - pad).toFixed(1),
+        (maxX - minX + 2 * pad).toFixed(1),
+        (maxY - minY + 2 * pad).toFixed(1)
+      ].join(" "));
+      svg.innerHTML = out.join("");
+    }
+
+    function ensurePlatesCount(p, m) {
+      var signature = JSON.stringify({ sheetW:p.sheetW, sheetH:p.sheetH, panels:m.panels.map(function(pn){return [pn.id,pn.count,pn.w,pn.h,pn.outline];}) });
+      var curCount = 0;
+      (state.plates || []).forEach(function(pl){curCount += pl.length;});
+      var expectedCount = m.panels.reduce(function(n,pn){return n+pn.count;},0);
+      if (!state.plates || !state.plates.length || curCount !== expectedCount || state.layoutSignature !== signature) {
+        state.plates = BoxGeo.autoPackPlates(m.panels, p.sheetW, p.sheetH, 4, 5);
+        state.layoutSignature = signature;
+        state.activePlate = 0;
+        state.selected = [];
+      }
+      if (state.activePlate >= state.plates.length) state.activePlate = Math.max(0, state.plates.length - 1);
+    }
+
+    function getPlateCollisions(items) {
+      var bad = {};
+      var minGap = 5;
+      for (var i = 0; i < items.length; i++) {
+        var bi = BoxGeo.itemBounds(items[i]);
+        for (var j = i + 1; j < items.length; j++) {
+          var bj = BoxGeo.itemBounds(items[j]);
+          var dx = Math.max(0, bi.x0 - bj.x1, bj.x0 - bi.x1);
+          var dy = Math.max(0, bi.y0 - bj.y1, bj.y0 - bi.y1);
+          if (Math.hypot(dx, dy) < minGap - 1e-6) { bad[i] = true; bad[j] = true; }
+        }
+      }
+      return bad;
+    }
+
+    function validateAllPlates() {
+      var issues = [];
+      (state.plates || []).forEach(function(items, plateIdx) {
+        var bad = getPlateCollisions(items);
+        if (Object.keys(bad).length) issues.push("Planche " + (plateIdx+1) + " : espacement inférieur à 5 mm ou chevauchement.");
+        items.forEach(function(it) {
+          var b = BoxGeo.itemBounds(it);
+          if (b.x0 < 3.999 || b.y0 < 3.999 || b.x1 > currentParams.sheetW-3.999 || b.y1 > currentParams.sheetH-3.999)
+            issues.push("Planche " + (plateIdx+1) + " : une pièce dépasse la marge de sécurité de 4 mm.");
+        });
+      });
+      return Array.from(new Set(issues));
+    }
+
+    function renderPlatesBar() {
+      var bar = $("platesBar");
+      if (!bar) return;
+      var html = [];
+      state.plates.forEach(function (pl, idx) {
+        var cls = "plate-tab" + (idx === state.activePlate ? " active" : "");
+        html.push('<button type="button" class="' + cls + '" data-plate="' + idx + '">Planche ' + (idx + 1) + ' (' + pl.length + ')</button>');
+      });
+      html.push('<button type="button" class="mini-btn" id="bAddPlate">+ Planche</button>');
+      if (state.plates.length > 1) {
+        html.push('<button type="button" class="mini-btn" id="bDelPlate">Suppr. planche</button>');
+      }
+      bar.innerHTML = html.join("");
+
+      bar.querySelectorAll("[data-plate]").forEach(function (btn) {
+        var idx = Number(btn.getAttribute("data-plate"));
+        btn.addEventListener("click", function () {
+          state.activePlate = idx;
+          state.selected = [];
+          renderCut(currentParams, currentModel);
+          renderStats(currentParams, currentModel);
+        });
+        btn.addEventListener("pointerup", function () {
+          if (dragPiece && dragPiece.active && dragPiece.plateIdx !== idx) {
+            var moved = state.plates[dragPiece.plateIdx].splice(dragPiece.itemIdx, 1)[0];
+            if (moved) {
+              moved.x = 4;
+              moved.y = 4;
+              state.plates[idx].push(moved);
+              state.activePlate = idx;
+              state.selected = [state.plates[idx].length - 1];
+              dragPiece = null;
+              renderCut(currentParams, currentModel);
+              renderStats(currentParams, currentModel);
+              setStatus("Pièce déplacée vers la Planche " + (idx + 1) + ".");
+            }
+          }
+        });
+      });
+
+      var bAdd = $("bAddPlate");
+      if (bAdd) {
+        bAdd.addEventListener("click", function () {
+          state.plates.push([]);
+          state.activePlate = state.plates.length - 1;
+          state.selected = [];
+          renderCut(currentParams, currentModel);
+          renderStats(currentParams, currentModel);
+        });
+      }
+
+      var bDel = $("bDelPlate");
+      if (bDel) {
+        bDel.addEventListener("click", function () {
+          if (state.plates.length <= 1) return;
+          var removed = state.plates.splice(state.activePlate, 1)[0] || [];
+          state.activePlate = Math.max(0, state.activePlate - 1);
+          state.plates[state.activePlate] = state.plates[state.activePlate].concat(removed);
+          state.selected = [];
+          renderCut(currentParams, currentModel);
+          renderStats(currentParams, currentModel);
+        });
+      }
+    }
+
+    function renderCut(p, m) {
+      renderPlatesBar();
+      var svg = $("svgCut");
+      if (!svg) return;
+      var items = state.plates[state.activePlate] || [];
+      var badMap = getPlateCollisions(items);
+      var showEngrave = !!($("iEngrave") && $("iEngrave").checked);
+
+      var out = [
+        '<rect class="sheet" x="0" y="0" width="' + p.sheetW + '" height="' + p.sheetH + '"/>'
+      ];
+
+      items.forEach(function (it, idx) {
+        var pn = m.panels[it.pi];
+        if (!pn) return;
+        var polys = BoxGeo.instancePolys(pn, it);
+        var dStr = polys.map(function (pts) {
+          return "M" + pts.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L") + "Z";
+        }).join(" ");
+
+        var isSel = state.selected.indexOf(idx) >= 0;
+        var isBad = !!badMap[idx];
+        var cls = "cut" + (isSel ? " selected" : "") + (isBad ? " collision" : "");
+        out.push('<path class="' + cls + '" fill-rule="evenodd" data-idx="' + idx + '" d="' + dStr + '"/>');
+
+        if (showEngrave) {
+          BoxGeo.instanceEngrave(pn, it).forEach(function (seg) {
+            out.push('<line class="engrave" x1="' + seg[0][0].toFixed(2) + '" y1="' + seg[0][1].toFixed(2) + '" x2="' + seg[1][0].toFixed(2) + '" y2="' + seg[1][1].toFixed(2) + '"/>');
+          });
+          var eb = BoxGeo.itemBounds(it);
+          var engraveLabelY = eb.y0 + Math.min(6, eb.h / 3);
+          out.push('<text x="' + (eb.x0 + eb.w / 2).toFixed(2) + '" y="' + engraveLabelY.toFixed(2) + '" text-anchor="middle" dominant-baseline="middle" fill="#0000ff" font-size="4" pointer-events="none">P' + (idx + 1) + '</text>');
+        }
+
+        var b = BoxGeo.itemBounds(it);
+        if (b.w > 28 && b.h > 14) {
+          var cx = b.x0 + b.w / 2;
+          var cy = b.y0 + b.h / 2;
+          out.push('<text class="lbl" x="' + cx.toFixed(1) + '" y="' + (cy - 1).toFixed(1) + '" text-anchor="middle">' + pn.name + '</text>');
+          out.push('<text class="lbl2" x="' + cx.toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="middle">' + fmt(b.w) + ' × ' + fmt(b.h) + (it.rot ? ' (' + it.rot + '°)' : '') + '</text>');
+        }
+      });
+
+      var pad = Math.max(10, Math.max(p.sheetW, p.sheetH) * 0.02);
+      svg.setAttribute("viewBox", [-pad, -pad, p.sheetW + 2 * pad, p.sheetH + 2 * pad].join(" "));
+      svg.innerHTML = out.join("");
+
+      svg.querySelectorAll(".cut").forEach(function (el) {
+        el.addEventListener("pointerdown", function (ev) {
+          ev.stopPropagation();
+          var idx = Number(el.getAttribute("data-idx"));
+          if (ev.shiftKey) {
+            var pos = state.selected.indexOf(idx);
+            if (pos >= 0) state.selected.splice(pos, 1);
+            else state.selected.push(idx);
+          } else if (state.selected.indexOf(idx) < 0) {
+            state.selected = [idx];
+          }
+          var pt = clientToSvg(svg, ev.clientX, ev.clientY);
+          var startPos = state.selected.map(function (sIdx) {
+            var it = items[sIdx];
+            return { idx: sIdx, x: it.x, y: it.y };
+          });
+          dragPiece = {
+            active: true,
+            plateIdx: state.activePlate,
+            itemIdx: idx,
+            startSvg: pt,
+            startPos: startPos
+          };
+          renderCut(p, m);
+        });
+      });
+    }
+
+    function clientToSvg(svg, clientX, clientY) {
+      var rect = svg.getBoundingClientRect();
+      var vb = svg.viewBox.baseVal;
+      if (!rect.width || !rect.height || !vb || !vb.width || !vb.height) return { x: 0, y: 0 };
+      return {
+        x: vb.x + ((clientX - rect.left) / rect.width) * vb.width,
+        y: vb.y + ((clientY - rect.top) / rect.height) * vb.height
+      };
+    }
+
+    function snapVal(v) {
+      var g = Math.max(0, numVal("iSnap", 5));
+      if (g <= 0) return Math.round(v * 10) / 10;
+      return Math.round(v / g) * g;
+    }
+
+    function renderStats(p, m) {
+      var items = state.plates[state.activePlate] || [];
+      var badMap = getPlateCollisions(items);
+      var hasCollision = Object.keys(badMap).length > 0;
+      var outOfSheet = false;
+      var usedArea = 0;
+
+      items.forEach(function (it) {
+        var b = BoxGeo.itemBounds(it);
+        usedArea += b.w * b.h;
+        if (b.x0 < -0.5 || b.y0 < -0.5 || b.x1 > p.sheetW + 0.5 || b.y1 > p.sheetH + 0.5) {
+          outOfSheet = true;
+        }
+      });
+
+      var sheetArea = Math.max(1, p.sheetW * p.sheetH);
+      var pct = Math.min(999, (usedArea / sheetArea) * 100);
+
+      if (p.mode === "dividers") {
+        $("sCells").textContent = (p.cols * p.rows) + " (" + p.cols + " × " + p.rows + ")";
+        $("sCellsSub").textContent = m.stackCount > 1 ? ("× " + m.stackCount + " caissons") : "grille unique";
+        $("sCellTitle").textContent = "Un compartiment";
+        $("sCell").textContent = fmt(m.c) + " × " + fmt(m.d) + " × " + fmt(p.Hd);
+        $("sCellSub").textContent = "L × P × H sép. (mm)";
+      } else if (p.mode === "drawers") {
+        var totalDrw = p.dCols * p.dRows * m.stackCount;
+        $("sCells").textContent = totalDrw + " tiroirs";
+        $("sCellsSub").textContent = p.dCols + " col × " + p.dRows + " étages" + (m.stackCount > 1 ? " × " + m.stackCount : "");
+        $("sCellTitle").textContent = "Taille d'un tiroir";
+        $("sCell").textContent = m.drawerOuter ? (fmt(m.drawerOuter.w) + " × " + fmt(m.drawerOuter.d) + " × " + fmt(m.drawerOuter.h)) : "—";
+        $("sCellSub").textContent = "ext. L × P × H tiroir (mm)";
+      } else {
+        $("sCells").textContent = (p.slideLevels * m.stackCount) + " niveaux";
+        $("sCellsSub").textContent = p.slideLevels + " par caisson";
+        $("sCellTitle").textContent = "Entraxe niveau";
+        $("sCell").textContent = fmt(m.Z / p.slideLevels);
+        $("sCellSub").textContent = "hauteur par niveau (mm)";
+      }
+
+      $("sOuter").textContent = fmt(m.X) + " × " + fmt(m.Y) + " × " + fmt(m.Z);
+      $("sOuterSub").textContent = m.stackCount > 1 ? ("caisson unitaire · " + m.stackCount + " caissons") : "L × P × H (mm)";
+
+      $("sSheet").textContent = "Planche " + (state.activePlate + 1) + "/" + state.plates.length + " · " + fmt(pct, 0) + "%";
+      var badge = $("sFit");
+      if (hasCollision) {
+        badge.textContent = "Jeu inférieur à 5 mm";
+        badge.className = "badge bad";
+      } else if (outOfSheet) {
+        badge.textContent = "Dépasse la planche";
+        badge.className = "badge bad";
+      } else {
+        badge.textContent = "Prêt à découper";
+        badge.className = "badge ok";
+      }
+
+      var totalQty = 0;
+      var rowsHtml = m.panels.map(function (pn) {
+        totalQty += pn.count;
+        return "<tr><th>" + pn.name + "</th><td class=\"n\">" + pn.count + "</td><td class=\"n\">" + fmt(pn.w) + " × " + fmt(pn.h) + "</td></tr>";
+      });
+      rowsHtml.push("<tr class=\"tot\"><th>Total pièces</th><td class=\"n\">" + totalQty + "</td><td class=\"n\">" + state.plates.length + " planche(s)</td></tr>");
+      $("partsBody").innerHTML = rowsHtml.join("");
+    }
+
+    function update() {
+      rafId = 0;
+      saveSettings();
+      syncModeSections();
+      var p = readParams();
+      var err = BoxGeo.validate(p);
+      var msg = $("msg");
+      if (err) {
+        msg.textContent = err;
+        msg.hidden = false;
+        return;
+      }
+      msg.hidden = true;
+      currentParams = p;
+      currentModel = BoxGeo.build(p);
+      ensurePlatesCount(p, currentModel);
+      render3D(p, currentModel);
+      renderCut(p, currentModel);
+      renderStats(p, currentModel);
+    }
+
+    function schedule() {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    }
+
+    function layerSettings() {
+      return {
+        cutSpeed: numVal("iCutSpeed", 0), cutPower: numVal("iCutPower", 0),
+        engraveSpeed: numVal("iEngraveSpeed", 0), engravePower: numVal("iEngravePower", 0)
+      };
+    }
+
+    function laserSettingsText() {
+      var q = layerSettings();
+      return "ATELIER BOITES & TIROIRS - FICHE REGLAGES LIGHTBURN\n" +
+        "Matiere : MDF (faire un essai sur une chute)\n" +
+        "\nCALQUE ROUGE - CUT / DECOUPE\nVitesse : " + (q.cutSpeed || "A renseigner") + " mm/min\nPuissance : " + (q.cutPower || "A renseigner") + " %\n" +
+        "\nCALQUE BLEU - ENGRAVE / GRAVURE\nVitesse : " + (q.engraveSpeed || "A renseigner") + " mm/min\nPuissance : " + (q.engravePower || "A renseigner") + " %\n" +
+        "\nAttention : ces valeurs sont des consignes de preparation, pas des parametres inscrits dans le controleur laser. Verifier sur une chute selon puissance reelle, focale, MDF et extraction.\n";
+    }
+
+    function downloadText(filename, content, mime) {
+      try {
+        var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        setStatus(filename + " téléchargé.");
+      } catch (e) {
+        setStatus("Téléchargement impossible dans cet aperçu.");
+      }
+    }
+
+    function toggleFullscreen() {
+      state.fullscreen = !state.fullscreen;
+      var ws = $("cutWorkspace");
+      var btn = $("bFullscreen");
+      if (state.fullscreen) {
+        ws.classList.add("fullscreen-stage");
+        btn.textContent = "Quitter grand écran";
+        var exitBtn = document.createElement("button");
+        exitBtn.type = "button";
+        exitBtn.className = "mini-btn active";
+        exitBtn.id = "bExitFs";
+        exitBtn.textContent = "Fermer (Échap)";
+        exitBtn.addEventListener("click", function () {
+          if (state.fullscreen) toggleFullscreen();
+        });
+        ws.querySelector(".lb-bar").appendChild(exitBtn);
+      } else {
+        ws.classList.remove("fullscreen-stage");
+        btn.textContent = "Grand écran";
+        var ex = $("bExitFs");
+        if (ex && ex.parentNode) ex.parentNode.removeChild(ex);
+      }
+      schedule();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.mode = btn.getAttribute("data-mode");
+          state.plates = [[]];
+          state.selected = [];
+          schedule();
+        });
+      });
+
+      document.querySelectorAll("#controlsForm input, #controlsForm select").forEach(function (el) {
+        el.addEventListener("input", function () {
+          if (el.id === "iSheetW" || el.id === "iSheetH" || el.id === "iW" || el.id === "iD" || el.id === "iH" || el.id === "iT" || el.id === "iCols" || el.id === "iRows" || el.id === "iDCols" || el.id === "iDRows" || el.id === "iSlideLevels" || el.id === "iStackTop" || el.id === "iStackBot" || el.id === "iStackSide") {
+            state.plates = [[]];
+            state.selected = [];
+          }
+          schedule();
+        });
+        el.addEventListener("change", schedule);
+      });
+
+      document.querySelectorAll("[data-t]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          $("iT").value = chip.getAttribute("data-t");
+          state.plates = [[]];
+          state.selected = [];
+          schedule();
+        });
+      });
+
+      $("bReset").addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.mode = "dividers";
+        state.plates = [[]];
+        state.activePlate = 0;
+        state.selected = [];
+        state.camYaw = 35;
+        state.camPitch = 26;
+        state.camZoom = 1;
+        $("iW").value = "180";
+        $("iD").value = "140";
+        $("iH").value = "150";
+        $("iCols").value = "3";
+        $("iRows").value = "2";
+        $("iHd").value = "";
+        $("iAnchor").checked = true;
+        $("iSlidingLid").checked = false;
+        $("iDCols").value = "1";
+        $("iDRows").value = "3";
+        $("iClearance").value = "0.6";
+        $("iSlideStyle").value = "cleat";
+        $("iFrontStyle").value = "inset";
+        $("iDrawerHandle").value = "none";
+        $("iDrawerHandleDiameter").value = "4.5";
+        ["iCutSpeed", "iCutPower", "iEngraveSpeed", "iEngravePower"].forEach(function (id) { $(id).value = ""; });
+        $("iDrawerDividers").checked = true;
+        $("iDDCols").value = "2";
+        $("iDDRows").value = "1";
+        $("iDDH").value = "";
+        $("iDrawerAnchor").checked = true;
+        $("iSlideLevels").value = "4";
+        $("iSlideMode").value = "cleat";
+        $("iSlideTrays").checked = true;
+        $("iStackTop").value = "0";
+        $("iStackBot").value = "0";
+        $("iStackSide").value = "0";
+        $("iStackMode").value = "separate";
+        $("iT").value = "3";
+        $("iKerf").value = "0.1";
+        $("iFinger").value = "12";
+        $("iSheetW").value = "600";
+        $("iSheetH").value = "400";
+        schedule();
+      });
+
+      $("bTheme").addEventListener("click", function () {
+        if (state.theme === "auto") state.theme = "light";
+        else if (state.theme === "light") state.theme = "dark";
+        else state.theme = "auto";
+        applyTheme();
+        schedule();
+      });
+
+      var tabs = document.querySelectorAll('[role="tab"]');
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (o) {
+            var active = o === t;
+            o.setAttribute("aria-selected", active ? "true" : "false");
+            $(o.getAttribute("aria-controls")).hidden = !active;
+          });
+          $("cutTopRight").hidden = (t.id !== "tabCut");
+          schedule();
+        });
+      });
+
+      document.querySelectorAll("[data-cam]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = btn.getAttribute("data-cam");
+          if (v === "iso") { state.camYaw = 35; state.camPitch = 26; }
+          else if (v === "left") { state.camYaw = -35; state.camPitch = 26; }
+          else if (v === "top") { state.camYaw = 0; state.camPitch = 82; }
+          else if (v === "front") { state.camYaw = 0; state.camPitch = 4; }
+          state.camZoom = 1;
+          schedule();
+        });
+      });
+
+      ["iOpen", "iExplode", "iXray"].forEach(function (id) {
+        var el = $(id);
+        if (el) el.addEventListener("input", schedule);
+        if (el) el.addEventListener("change", schedule);
+      });
+
+      var svg3d = $("svg3d");
+      svg3d.addEventListener("pointerdown", function (ev) {
+        dragCam = { x: ev.clientX, y: ev.clientY, yaw: state.camYaw, pitch: state.camPitch };
+      });
+      svg3d.addEventListener("wheel", function (ev) {
+        ev.preventDefault();
+        state.camZoom = Math.max(0.4, Math.min(2.8, state.camZoom * (ev.deltaY > 0 ? 1.1 : 0.9)));
+        schedule();
+      }, { passive: false });
+
+      window.addEventListener("pointermove", function (ev) {
+        if (dragCam) {
+          state.camYaw = dragCam.yaw + (ev.clientX - dragCam.x) * 0.45;
+          state.camPitch = Math.max(-85, Math.min(88, dragCam.pitch + (ev.clientY - dragCam.y) * 0.45));
+          schedule();
+        } else if (dragPiece && dragPiece.active && currentParams && currentModel) {
+          var svgCut = $("svgCut");
+          var pt = clientToSvg(svgCut, ev.clientX, ev.clientY);
+          var dx = pt.x - dragPiece.startSvg.x;
+          var dy = pt.y - dragPiece.startSvg.y;
+          var pl = state.plates[dragPiece.plateIdx] || [];
+          dragPiece.startPos.forEach(function (sp) {
+            var it = pl[sp.idx];
+            if (it) {
+              it.x = snapVal(sp.x + dx);
+              it.y = snapVal(sp.y + dy);
+            }
+          });
+          renderCut(currentParams, currentModel);
+          renderStats(currentParams, currentModel);
+        }
+      });
+
+      window.addEventListener("pointerup", function () {
+        dragCam = null;
+        dragPiece = null;
+        document.querySelectorAll(".plate-tab.drop-target").forEach(function (el) {
+          el.classList.remove("drop-target");
+        });
+      });
+
+      window.addEventListener("pointerover", function (ev) {
+        if (!dragPiece || !dragPiece.active) return;
+        var tab = ev.target && ev.target.closest ? ev.target.closest(".plate-tab") : null;
+        document.querySelectorAll(".plate-tab.drop-target").forEach(function (el) {
+          el.classList.remove("drop-target");
+        });
+        if (tab && Number(tab.getAttribute("data-plate")) !== dragPiece.plateIdx) {
+          tab.classList.add("drop-target");
+        }
+      });
+
+      $("lbAutoPack").addEventListener("click", function () {
+        if (!currentParams || !currentModel) return;
+        state.plates = BoxGeo.autoPackPlates(currentModel.panels, currentParams.sheetW, currentParams.sheetH, 4, 5);
+        state.layoutSignature = JSON.stringify({ sheetW:currentParams.sheetW, sheetH:currentParams.sheetH, panels:currentModel.panels.map(function(pn){return [pn.id,pn.count,pn.w,pn.h,pn.outline];}) });
+        state.activePlate = 0;
+        state.selected = [];
+        schedule();
+        setStatus("Imbrication Balanced terminée : " + state.plates.length + " planche(s), rotations 90°, jeu 5 mm.");
+      });
+
+      $("lbRotate").addEventListener("click", function () {
+        var pl = state.plates[state.activePlate] || [];
+        state.selected.forEach(function (idx) {
+          if (pl[idx]) pl[idx].rot = ((pl[idx].rot || 0) + 90) % 360;
+        });
+        schedule();
+      });
+
+      $("lbDuplicate").addEventListener("click", function () {
+        var pl = state.plates[state.activePlate] || [];
+        var added = [];
+        state.selected.forEach(function (idx) {
+          var src = pl[idx];
+          if (src) {
+            var copy = { pi: src.pi, x: snapVal(src.x + 12), y: snapVal(src.y + 12), w: src.w, h: src.h, rot: src.rot || 0 };
+            pl.push(copy);
+            added.push(pl.length - 1);
+          }
+        });
+        if (added.length) state.selected = added;
+        schedule();
+      });
+
+      $("lbDelete").addEventListener("click", function () {
+        var pl = state.plates[state.activePlate] || [];
+        state.selected.slice().sort(function (a, b) { return b - a; }).forEach(function (idx) {
+          if (idx >= 0 && idx < pl.length) pl.splice(idx, 1);
+        });
+        state.selected = [];
+        schedule();
+      });
+
+      $("lbAlignLeft").addEventListener("click", function () {
+        var pl = state.plates[state.activePlate] || [];
+        state.selected.forEach(function (idx) {
+          if (pl[idx]) pl[idx].x = 4;
+        });
+        schedule();
+      });
+
+      $("lbAlignTop").addEventListener("click", function () {
+        var pl = state.plates[state.activePlate] || [];
+        state.selected.forEach(function (idx) {
+          if (pl[idx]) pl[idx].y = 4;
+        });
+        schedule();
+      });
+
+      $("lbCenter").addEventListener("click", function () {
+        var pl = state.plates[state.activePlate] || [];
+        if (!currentParams) return;
+        state.selected.forEach(function (idx) {
+          var it = pl[idx];
+          if (it) {
+            var b = BoxGeo.itemBounds(it);
+            it.x = snapVal((currentParams.sheetW - b.w) / 2);
+            it.y = snapVal((currentParams.sheetH - b.h) / 2);
+          }
+        });
+        schedule();
+      });
+
+      $("iEngrave").addEventListener("change", schedule);
+      ["iCutSpeed", "iCutPower", "iEngraveSpeed", "iEngravePower"].forEach(function (id) {
+        var el = $(id); if (el) el.addEventListener("input", saveSettings);
+      });
+      $("bLaserSheet").addEventListener("click", function () {
+        downloadText("reglages-laser-lightburn.txt", laserSettingsText(), "text/plain;charset=utf-8");
+      });
+      $("bFullscreen").addEventListener("click", toggleFullscreen);
+
+      window.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && state.fullscreen) {
+          toggleFullscreen();
+        }
+      });
+
+      $("bSvg").addEventListener("click", function () {
+        if (!currentParams || !currentModel) return;
+        var issues = validateAllPlates();
+        if (issues.length) { setStatus("Export bloqué : " + issues.join(" ")); return; }
+        var items = state.plates[state.activePlate] || [];
+        var svgStr = BoxGeo.toSvg(currentModel.panels, items, currentParams.sheetW, currentParams.sheetH, !!$("iEngrave").checked, layerSettings());
+        downloadText(state.mode + "-planche-" + (state.activePlate + 1) + ".svg", svgStr, "image/svg+xml;charset=utf-8");
+      });
+
+      $("bDxf").addEventListener("click", function () {
+        if (!currentParams || !currentModel) return;
+        var issues = validateAllPlates();
+        if (issues.length) { setStatus("Export bloqué : " + issues.join(" ")); return; }
+        var items = state.plates[state.activePlate] || [];
+        var dxfStr = BoxGeo.toDxf(currentModel.panels, items, currentParams.sheetH, !!$("iEngrave").checked, layerSettings());
+        downloadText(state.mode + "-planche-" + (state.activePlate + 1) + ".dxf", dxfStr, "application/dxf");
+      });
+
+      $("bCopy").addEventListener("click", function () {
+        if (!currentParams || !currentModel) return;
+        var issues = validateAllPlates();
+        if (issues.length) { setStatus("Copie bloquée : " + issues.join(" ")); return; }
+        var items = state.plates[state.activePlate] || [];
+        var svgStr = BoxGeo.toSvg(currentModel.panels, items, currentParams.sheetW, currentParams.sheetH, !!$("iEngrave").checked, layerSettings());
+        var ta = $("copyArea");
+        ta.value = svgStr;
+        $("copyBox").hidden = false;
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          setStatus("SVG de la planche " + (state.activePlate + 1) + " copié.");
+        } catch (e) {
+          setStatus("SVG sélectionné : appuyez sur Ctrl+C / Cmd+C pour copier.");
+        }
+      });
+    }
+
+    loadSettings();
+    bindEvents();
+    update();
+  })();
+  </script>
+</body>
+</html>
