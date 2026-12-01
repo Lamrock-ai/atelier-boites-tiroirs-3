@@ -612,10 +612,13 @@ const BoxGeo = (function () {
 
             (m.slideLevelsMeta || []).forEach(function (sl) {
               var zMid = oz + sl.zBase;
-              if (p.slideMode === "cleat" || p.slideStyle === "cleat-partial") {
-                var cWidth = p.slideStyle === "cleat-partial" ? (p.cleatWidth || 20) : (Y - 2 * T);
+              if (p.slideStyle === "cleat-partial") {
+                var cWidth = p.cleatWidth || 20;
                 addBox("rail", ox + T, oy + T, zMid - T, ox + T + T, oy + T + cWidth, zMid, false);
                 addBox("rail", ox + X - 2 * T, oy + T, zMid - T, ox + X - T, oy + T + cWidth, zMid, false);
+              } else if (p.slideMode === "cleat" || p.slideStyle === "cleat") {
+                addBox("rail", ox + T, oy + T, zMid - T, ox + T + T, oy + Y - T, zMid, false);
+                addBox("rail", ox + X - 2 * T, oy + T, zMid - T, ox + X - T, oy + Y - T, zMid, false);
               }
               if (p.slideTrays) {
                 addBox("slideTray", ox + 2 * T, oy + T, zMid, ox + X - 2 * T, oy + Y - T * 1.5, zMid + T, true);
